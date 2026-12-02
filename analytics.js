@@ -99,13 +99,23 @@
     });
   }
 
-  /* ---------- how far visitors scroll: each section counted once per visit ---------- */
+  /* ---------- how far visitors scroll: a section counts once per visit,
+     only after it has stayed in view for 2 seconds (fast scrolling past it does not count) ---------- */
   if ('IntersectionObserver' in window) {
+    var DWELL_MS = 2000, timers = {};
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        io.unobserve(en.target);
-        send('sectiune-' + PLACES[en.target.id]);
+        var id = en.target.id;
+        if (en.isIntersecting) {
+          if (timers[id]) return;
+          timers[id] = setTimeout(function () {
+            io.unobserve(en.target);
+            send('sectiune-' + PLACES[id]);
+          }, DWELL_MS);
+        } else if (timers[id]) {
+          clearTimeout(timers[id]);
+          timers[id] = 0;
+        }
       });
     }, { rootMargin: '0px 0px -40% 0px' });
     ['despre', 'gama', 'marci', 'marimi', 'standul', 'contact'].forEach(function (id) {
