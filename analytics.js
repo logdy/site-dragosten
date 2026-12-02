@@ -9,7 +9,7 @@
   'use strict';
 
   /* ================= SETĂRI ================= */
-  var WEBSITE_ID = '';   // ← lipește aici ID-ul, între ghilimele
+  var WEBSITE_ID = '2eca1116-e523-4683-a3ba-fa73137b177e';   // ID-ul din Umami
   var SCRIPT_URL = 'https://cloud.umami.is/script.js';
   var DOMAINS = 'dragosten.ro,www.dragosten.ro';   // statisticile se trimit doar de pe aceste adrese
   /* ========================================== */
