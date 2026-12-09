@@ -673,6 +673,10 @@ html{scroll-behavior:auto}
 <section class="dg-walk" id="top" data-walk aria-label="Dragosten, lenjerie în Turda">
 <div class="dg-walk-stage">
 <div class="dg-walk-layers" data-walk-layers>
+<!-- DRUMUL PÂNĂ LA STAND: câte un <div class="dg-walk-l"> pentru fiecare poză, în ordinea drumului.
+     Poți pune oricâte poze; lungimea derulării se potrivește singură.
+     Textul de pe o poză (opțional): data-titlu="..." și data-text="..." pe <div>.
+     Prima poză (strada) rămâne fără text. Ultima poză e standul: peste ea apar titlul și butoanele. -->
 <div class="dg-walk-l" aria-hidden="true">
 <svg class="dg-walk-svg" viewBox="0 0 900 1200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Clădirea Complex Credo văzută de pe stradă, la apus">
     <defs>
@@ -719,7 +723,7 @@ html{scroll-behavior:auto}
     <text x="625" y="810" text-anchor="middle" font-family="Lora,Georgia,serif" font-size="17" fill="#fff" font-weight="500">nr. 100</text>
    </svg>
 </div>
-<div class="dg-walk-l" aria-hidden="true">
+<div class="dg-walk-l" aria-hidden="true" data-titlu="Calea Victoriei 100" data-text="Ne găsești în Complex Credo, în Turda.">
 <svg class="dg-walk-svg" viewBox="0 0 900 1200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ușile de sticlă ale intrării, cu lumină caldă înăuntru">
     <defs>
      <linearGradient id="wk2in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9cf"/><stop offset="1" stop-color="#e9b7a8"/></linearGradient>
@@ -746,7 +750,7 @@ html{scroll-behavior:auto}
     <path d="M450 1120l-50-60h30v-90h40v90h30z" fill="#e9b7a8" opacity=".85"/>
    </svg>
 </div>
-<div class="dg-walk-l" aria-hidden="true"><img src="img/g-perete.webp" width="1050" height="1400" decoding="async" alt=""></div>
+<div class="dg-walk-l" aria-hidden="true" data-titlu="Pe culoar, printre standuri" data-text="Ne recunoști după halatele și pijamalele de pe manechine."><img src="img/g-perete.webp" width="1050" height="1400" decoding="async" alt=""></div>
 <div class="dg-walk-l"><img src="img/stand-culoar.webp" width="1100" height="1467" decoding="async" alt="Standul Dragosten din Complex Credo, cu halate, pijamale, costume de baie și sutiene expuse"></div>
 </div>
 <div class="dg-walk-shade" aria-hidden="true"></div>
@@ -765,8 +769,6 @@ html{scroll-behavior:auto}
 </div>
 <a class="dg-walk-status lv" style="transition-delay:960ms" href="https://www.google.com/maps/dir/?api=1&amp;destination=Complex%20Credo%2C%20Calea%20Victoriei%20100%2C%20Turda&amp;destination_place_id=ChIJe59CG-xnSUcRxhypBrvcRpA" target="_blank" rel="noopener noreferrer"><span class="dg-card-status" data-status><span class="dg-dot"></span><span data-status-long>Luni–vineri 9–17, sâmbătă 9–14</span></span><span class="dg-walk-addr">Calea Victoriei 100, Turda · vezi traseul</span></a>
 </div>
-<div class="dg-walk-cap" data-walk-cap><h2>Calea Victoriei 100</h2><p>Ne găsești în Complex Credo, în Turda.</p></div>
-<div class="dg-walk-cap" data-walk-cap><h2>Pe culoar, printre standuri</h2><p>Ne recunoști după halatele și pijamalele de pe manechine.</p></div>
 </div>
 </section>
 
@@ -1197,8 +1199,21 @@ html{scroll-behavior:auto}
 
   /* ---------- navbar state, active link, parallax ---------- */
   var hero = $('[data-walk]');
-  var wLayers = $$('.dg-walk-l'), wCaps = $$('[data-walk-cap]'), wHero = $('[data-walk-hero]');
+  var wLayers = $$('.dg-walk-l'), wHero = $('[data-walk-hero]');
   var WN = wLayers.length, wCur = -2, wArr = null;
+  /* textele se iau din data-titlu / data-text de pe fiecare poza; lungimea
+     derularii creste cu numarul de poze (60% din ecran pe poza) */
+  var wCaps = wLayers.map(function (l, i) {
+    var t = l.getAttribute('data-titlu'), p = l.getAttribute('data-text');
+    if ((!t && !p) || i === 0 || i === WN - 1) return null;
+    var c = document.createElement('div');
+    c.className = 'dg-walk-cap';
+    if (t) { var h = document.createElement('h2'); h.textContent = t; c.appendChild(h); }
+    if (p) { var q = document.createElement('p'); q.textContent = p; c.appendChild(q); }
+    wHero.parentNode.appendChild(c);
+    return c;
+  });
+  if (hero && !reduce) { hero.style.height = (WN * 60 + 100) + 'vh'; hero.style.height = (WN * 60 + 100) + 'svh'; }
   var wEase = function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
   /* drumul: strada (fara text), intrarea, culoarul, apoi standul de ansamblu;
      cand ajunge la stand apar titlul si butoanele, iar poza ramane in fundal
@@ -1219,8 +1234,8 @@ html{scroll-behavior:auto}
       wLayers[i].style.transform = 'scale(' + sc.toFixed(4) + ')';
     }
     var idx = -1;
-    for (var k = 1; k < WN - 1; k++) { var dk = pos - k; if (dk >= 0.15 && dk < 0.55) idx = k - 1; }
-    if (idx !== wCur) { wCur = idx; wCaps.forEach(function (c, j) { c.classList.toggle('is-on', j === idx); }); }
+    for (var k = 1; k < WN - 1; k++) { var dk = pos - k; if (wCaps[k] && dk >= 0.15 && dk < 0.55) idx = k; }
+    if (idx !== wCur) { wCur = idx; wCaps.forEach(function (c, j) { if (c) c.classList.toggle('is-on', j === idx); }); }
     var arr = pos >= WN - 1 + 0.15;
     if (arr !== wArr) { wArr = arr; hero.classList.toggle('is-arrived', arr); wHero.classList.toggle('is-on', arr); root.classList.toggle('is-walking', !arr); }
   }

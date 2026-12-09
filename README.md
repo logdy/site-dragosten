@@ -56,3 +56,18 @@ Pune `?utm_source=…` la finalul adresei și Umami îți arată de unde vin viz
 - Respectă setarea „Do Not Track” a browserului: acei vizitatori nu sunt numărați.
 - Statisticile se trimit doar de pe `dragosten.ro` și `www.dragosten.ro`, nu din testele locale.
 - Pe site apare automat, în subsol, mențiunea „Măsurăm vizitele cu statistici anonime, fără cookie-uri.” (doar după ce ID-ul e completat).
+
+## Drumul până la stand (începutul paginii)
+
+Pagina începe cu o plimbare: pe măsură ce derulezi, pozele trec una în alta, de pe stradă până la stand. La ultima poză (standul) apar titlul și butoanele.
+
+Pozele sunt în `index.html`, în blocul marcat cu comentariul `DRUMUL PÂNĂ LA STAND`. Fiecare poză e o linie de forma:
+
+```html
+<div class="dg-walk-l" aria-hidden="true" data-titlu="Pe culoar, printre standuri" data-text="Ne recunoști după halatele de pe manechine."><img src="img/numele-pozei.webp" width="1050" height="1400" decoding="async" alt=""></div>
+```
+
+- **Câte poze vrei:** adaugă sau șterge linii. Derularea se lungește sau se scurtează singură.
+- **Ordinea:** pozele apar în ordinea în care sunt scrise. Prima e strada, ultima e standul.
+- **Textul de pe o poză** e opțional: `data-titlu` (rândul mare) și `data-text` (rândul mic). Fără ele, poza trece fără text. Pe prima și pe ultima poză nu apare text.
+- **Pozele** se pun în folderul `img/`, de preferat în format `.webp`, făcute cu telefonul pe verticală.
