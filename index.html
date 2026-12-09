@@ -206,19 +206,23 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
 .dg-stat-l{display:block;margin-top:14px;max-width:280px;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
 
 /* ================= drumul de la stradă la stand (începutul paginii) ================= */
-.dg-walk{position:relative;height:410vh;height:410svh;background:var(--deep)}
+.dg-walk{position:relative;height:340vh;height:340svh;background:var(--deep)}
 .dg-walk-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.dg-walk-layers{position:absolute;inset:0;will-change:clip-path,transform}
+.dg-walk-layers{position:absolute;inset:0}
 .dg-walk-l{position:absolute;inset:0;opacity:0;transform-origin:50% 55%;will-change:opacity,transform}
 .dg-walk-l:first-child{opacity:1}
 .dg-walk-l img,.dg-walk-svg{display:block;width:100%;height:100%;object-fit:cover}
-.dg-walk-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(30,3,10,.94) 0%,rgba(30,3,10,.5) 38%,rgba(30,3,10,0) 62%),linear-gradient(to bottom,rgba(30,3,10,.6),rgba(30,3,10,0) 20%)}
-.dg-walk-hero{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;max-width:1312px;margin:0 auto;padding:0 64px clamp(40px,8vh,90px);transition:opacity .6s ease,transform .9s var(--ease)}
-.dg-walk-hero.is-off{opacity:0;transform:translate3d(0,-40px,0);pointer-events:none}
+.dg-walk-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(30,3,10,.9) 0%,rgba(30,3,10,.35) 36%,rgba(30,3,10,0) 60%),linear-gradient(to bottom,rgba(30,3,10,.55),rgba(30,3,10,0) 18%)}
+.dg-walk-dim{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(30,3,10,.86) 0%,rgba(30,3,10,.62) 46%,rgba(30,3,10,.25) 100%),linear-gradient(to top,rgba(30,3,10,.9),rgba(30,3,10,0) 55%);transition:opacity 1s ease}
+.dg-walk.is-arrived .dg-walk-dim{opacity:1}
+.dg-walk-hero{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;max-width:1312px;margin:0 auto;padding:0 64px clamp(40px,9vh,96px);pointer-events:none}
+.dg-walk-hero.is-on{pointer-events:auto}
 .dg-walk-hero .dg-eyebrow{margin-bottom:22px}
 .dg-walk-hero .dg-title{font-size:clamp(58px,8.4vw,132px)}
 .dg-walk-hero .dg-lead{margin-top:24px}
 .dg-walk-hero .dg-ctas{margin-top:28px}
+.dg-root .dg-walk-hero:not(.is-on) .lv{opacity:0;transform:translate3d(0,28px,0);filter:blur(8px)}
+.dg-root .dg-walk-hero:not(.is-on) .dg-wi{transform:translate3d(0,112%,0) rotate(7deg)}
 .dg-walk-status{display:inline-flex;flex-direction:column;gap:4px;margin-top:22px;text-decoration:none;color:var(--ink)}
 .dg-walk-status .dg-card-status{color:var(--ink)}
 .dg-walk-addr{font-size:13.5px;color:var(--ink-3)}
@@ -227,8 +231,6 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
 .dg-walk-cap.is-on{opacity:1;transform:none}
 .dg-walk-cap h2{margin:0;max-width:12em;font-family:var(--f-display);font-weight:500;font-size:clamp(40px,5.6vw,84px);line-height:.98;letter-spacing:-.01em;text-wrap:balance}
 .dg-walk-cap p{margin:14px 0 0;max-width:30em;font-size:17.5px;line-height:1.6;color:var(--ink-2)}
-.dg-gama-over{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;background:linear-gradient(to bottom,rgba(46,6,16,0) 0,rgba(46,6,16,.9) 22vh,var(--deep) 34vh)}
-.dg-gama-over>.dg-wrap{padding-top:30vh;padding-top:30svh}
 .dg-statsec{background:var(--ground)}
 .dg-statsec .dg-stats{padding-top:76px}
 
@@ -611,9 +613,10 @@ html{scroll-behavior:auto}
 .dg-gprev{display:none !important}
 .dg-walk{height:auto}
 .dg-walk-stage{position:relative;height:100vh;height:100svh}
-.dg-walk-l:not(:first-child),.dg-walk-cap{display:none}
-.dg-gama-over{margin-top:0;background:var(--deep)}
-.dg-gama-over>.dg-wrap{padding-top:96px}
+.dg-walk-l:not(:last-child),.dg-walk-cap{display:none}
+.dg-walk-l:last-child,.dg-walk-dim{opacity:1 !important}
+.dg-root .dg-walk-hero .lv,.dg-root .dg-walk-hero .dg-wi{opacity:1 !important;transform:none !important;filter:none !important}
+.dg-walk-hero{pointer-events:auto}
 }
 </style>
 </head>
@@ -741,10 +744,11 @@ html{scroll-behavior:auto}
     <path d="M450 1120l-50-60h30v-90h40v90h30z" fill="#e9b7a8" opacity=".85"/>
    </svg>
 </div>
-<div class="dg-walk-l"><img src="img/stand-culoar.webp" width="1100" height="1467" decoding="async" alt="Culoarul din Complex Credo spre standul Dragosten, cu halate, pijamale și body-uri expuse"></div>
-<div class="dg-walk-l"><img src="img/g-colt.webp" width="1050" height="1400" decoding="async" alt="Rafturile standului Dragosten, cu sutiene în cutii, ciorapi și șosete"></div>
+<div class="dg-walk-l" aria-hidden="true"><img src="img/g-perete.webp" width="1050" height="1400" decoding="async" alt=""></div>
+<div class="dg-walk-l"><img src="img/stand-culoar.webp" width="1100" height="1467" decoding="async" alt="Standul Dragosten din Complex Credo, cu halate, pijamale, costume de baie și sutiene expuse"></div>
 </div>
 <div class="dg-walk-shade" aria-hidden="true"></div>
+<div class="dg-walk-dim" aria-hidden="true"></div>
 <div class="dg-walk-hero" data-walk-hero>
 <p class="dg-eyebrow lv" style="transition-delay:150ms"><span class="dg-eb-line"></span>Stand de lenjerie · Complex Credo, Turda</p>
 <h1 class="dg-title">
@@ -761,11 +765,10 @@ html{scroll-behavior:auto}
 </div>
 <div class="dg-walk-cap" data-walk-cap><h2>Calea Victoriei 100</h2><p>Ne găsești în Complex Credo, în Turda.</p></div>
 <div class="dg-walk-cap" data-walk-cap><h2>Pe culoar, printre standuri</h2><p>Ne recunoști după halatele și pijamalele de pe manechine.</p></div>
-<div class="dg-walk-cap" data-walk-cap><h2>Bine ai venit la noi</h2><p>Plătești cu cardul sau cu telefonul.</p></div>
 </div>
 </section>
 
-<section class="dg-sec dg-gama dg-gama-over" id="gama" data-nav="gama" aria-labelledby="dg-h-gama">
+<section class="dg-sec dg-gama" id="gama" data-nav="gama" aria-labelledby="dg-h-gama">
 <div class="dg-wrap">
 <div class="dg-head sec" data-rv="gamaH">
 <div>
@@ -1192,34 +1195,32 @@ html{scroll-behavior:auto}
 
   /* ---------- navbar state, active link, parallax ---------- */
   var hero = $('[data-walk]');
-  /* drumul de la strada la stand: pozele trec una in alta dupa cat derulezi,
-     scrisul apare putin dupa poza, iar la final Gama urca peste stand */
-  var wLayers = $$('.dg-walk-l'), wCaps = $$('[data-walk-cap]'), wHero = $('[data-walk-hero]'), wWrap = $('[data-walk-layers]');
-  var WN = wLayers.length, wCur = -2;
+  var wLayers = $$('.dg-walk-l'), wCaps = $$('[data-walk-cap]'), wHero = $('[data-walk-hero]');
+  var WN = wLayers.length, wCur = -2, wArr = null;
   var wEase = function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+  /* drumul: strada (fara text), intrarea, culoarul, apoi standul de ansamblu;
+     cand ajunge la stand apar titlul si butoanele, iar poza ramane in fundal
+     pana pleaca impreuna cu prima sectiune */
   function walk(vh) {
     var r = hero.getBoundingClientRect();
     if (r.bottom < 0) return;
-    var total = hero.offsetHeight - vh, over = vh, run = Math.max(1, total - over);
+    var total = Math.max(1, hero.offsetHeight - vh);
     var y = clamp(-r.top, 0, total);
-    var pos = clamp(y / run, 0, 1) * (WN - 0.5);
-    var end = clamp((y - run) / over, 0, 1);
+    var pos = (y / total) * WN;              // 0..WN: ultima unitate e oprirea pe stand
     for (var i = 0; i < WN; i++) {
-      var d = pos - i, o, sc;
+      var d = pos - i, o, sc, last = i === WN - 1;
       if (d < -1) { o = 0; sc = 1.08; }
       else if (d < 0) { var t = wEase(d + 1); o = clamp((t - 0.3) / 0.7, 0, 1); sc = 1.08 - 0.08 * t; }
-      else { var u = clamp(d, 0, 1); o = i === WN - 1 ? 1 : 1 - clamp((u - 0.5) / 0.5, 0, 1); sc = 1 + 0.24 * u * (i === WN - 1 ? 0.3 : 1); }
-      if (i === WN - 1) sc = 1 + 0.06 * clamp(d, 0, 1) + 0.06 * wEase(end);
+      else if (last) { o = 1; sc = 1 + 0.05 * wEase(clamp(d, 0, 1)); }
+      else { var u = clamp(d, 0, 1); o = 1 - clamp((u - 0.5) / 0.5, 0, 1); sc = 1 + 0.24 * u; }
       wLayers[i].style.opacity = o.toFixed(3);
       wLayers[i].style.transform = 'scale(' + sc.toFixed(4) + ')';
     }
-    wHero.classList.toggle('is-off', pos > 0.12);
     var idx = -1;
-    for (var k = 1; k < WN; k++) { var dk = pos - k; if (dk >= 0.15 && (k === WN - 1 ? end < 0.3 : dk < 0.55)) idx = k - 1; }
+    for (var k = 1; k < WN - 1; k++) { var dk = pos - k; if (dk >= 0.15 && dk < 0.55) idx = k - 1; }
     if (idx !== wCur) { wCur = idx; wCaps.forEach(function (c, j) { c.classList.toggle('is-on', j === idx); }); }
-    var e = wEase(end), ins = (e * 9).toFixed(2), rad = (e * 28).toFixed(1);
-    wWrap.style.clipPath = end > 0 ? 'inset(' + ins + '% ' + ins + '% ' + ins + '% ' + ins + '% round ' + rad + 'px)' : '';
-    wWrap.style.filter = end > 0 ? 'brightness(' + (1 - e * 0.6).toFixed(3) + ')' : '';
+    var arr = pos >= WN - 1 + 0.15;
+    if (arr !== wArr) { wArr = arr; hero.classList.toggle('is-arrived', arr); wHero.classList.toggle('is-on', arr); }
   }
   var speeds = $$('[data-speed]'), secs = $$('[data-nav]'), links = $$('.dg-link');
   var lastY = window.pageYOffset, ticking = false;
