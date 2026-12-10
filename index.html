@@ -23,6 +23,7 @@
 <link rel="preload" href="fonts/cormorant-garamond-latin-ext-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/lora-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/stand-culoar.webp" as="image" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"Dragosten","legalName":"DRAGOSTEN S.R.L.","vatID":"RO15821713","taxID":"15821713","url":"https://dragosten.ro/","image":"https://dragosten.ro/img/stand-culoar.webp","priceRange":"$$","description":"Stand de lenjerie intimă, pijamale, halate, ciorapi și șosete în Complex Credo, Turda.","address":{"@type":"PostalAddress","streetAddress":"Calea Victoriei 100, Complex Credo","addressLocality":"Turda","postalCode":"401023","addressRegion":"Cluj","addressCountry":"RO"},"geo":{"@type":"GeoCoordinates","latitude":46.557258,"longitude":23.8081229},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"14:00"}],"hasMap":"https://www.google.com/maps/place/?q=place_id:ChIJe59CG-xnSUcRxhypBrvcRpA","telephone":"+40786030321","paymentAccepted":"Numerar, card, plată cu telefonul (NFC)","brand":[{"@type":"Brand","name":"Jolidon"},{"@type":"Brand","name":"Piera"},{"@type":"Brand","name":"Vivora"},{"@type":"Brand","name":"Mr.Big"},{"@type":"Brand","name":"Fiore"},{"@type":"Brand","name":"Infiore"},{"@type":"Brand","name":"Lilly"},{"@type":"Brand","name":"Mondex"},{"@type":"Brand","name":"Lores"},{"@type":"Brand","name":"Uniconf"},{"@type":"Brand","name":"Ciserom"}]}</script>
 <style>
 /* ================= fonts (self-hosted) ================= */
@@ -204,40 +205,6 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
 .dg-stat-n{display:block;font-family:var(--f-display);font-style:italic;font-weight:500;font-size:76px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-feature-settings:'lnum' 1}
 .dg-stat-n.is-em{color:var(--rose)}
 .dg-stat-l{display:block;margin-top:14px;max-width:280px;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
-
-/* ================= drumul de la stradă la stand (începutul paginii) ================= */
-.dg-walk{position:relative;height:340vh;height:340svh;background:var(--deep)}
-.dg-walk-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.dg-walk-layers{position:absolute;inset:0}
-.dg-walk-l{position:absolute;inset:0;opacity:0;transform-origin:50% 55%;will-change:opacity,transform}
-.dg-walk-l:first-child{opacity:1}
-.dg-walk-l img,.dg-walk-svg{display:block;width:100%;height:100%;object-fit:cover}
-/* poza apare întreagă, netăiată; pe margini, aceeași poză estompată umple ecranul */
-.dg-walk-l .dg-walk-bg{position:absolute;inset:0;object-fit:cover;filter:blur(30px) brightness(.5) saturate(1.1);transform:scale(1.12)}
-.dg-walk-l .dg-walk-img{position:relative;object-fit:contain}
-@media (min-aspect-ratio:5/4){.dg-walk-l:last-child .dg-walk-img{object-position:80% 50%}}
-@media (max-aspect-ratio:2/3){.dg-walk-l .dg-walk-bg{display:none}.dg-walk-l .dg-walk-img{object-fit:cover}}
-.dg-walk-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(30,3,10,.9) 0%,rgba(30,3,10,.35) 36%,rgba(30,3,10,0) 60%),linear-gradient(to bottom,rgba(30,3,10,.55),rgba(30,3,10,0) 18%)}
-.dg-walk-dim{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(30,3,10,.86) 0%,rgba(30,3,10,.62) 46%,rgba(30,3,10,.25) 100%),linear-gradient(to top,rgba(30,3,10,.9),rgba(30,3,10,0) 55%);transition:opacity 1s ease}
-.dg-walk.is-arrived .dg-walk-dim{opacity:1}
-.dg-walk-hero{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;max-width:1312px;margin:0 auto;padding:0 64px clamp(40px,9vh,96px);pointer-events:none}
-.dg-walk-hero.is-on{pointer-events:auto}
-.dg-walk-hero .dg-eyebrow{margin-bottom:22px}
-.dg-walk-hero .dg-title{font-size:clamp(58px,8.4vw,132px)}
-.dg-walk-hero .dg-lead{margin-top:24px}
-.dg-walk-hero .dg-ctas{margin-top:28px}
-.dg-root .dg-walk-hero:not(.is-on) .lv{opacity:0;transform:translate3d(0,28px,0);filter:blur(8px)}
-.dg-root .dg-walk-hero:not(.is-on) .dg-wi{transform:translate3d(0,112%,0) rotate(7deg)}
-.dg-walk-status{display:inline-flex;flex-direction:column;gap:4px;margin-top:22px;text-decoration:none;color:var(--ink)}
-.dg-walk-status .dg-card-status{color:var(--ink)}
-.dg-walk-addr{font-size:13.5px;color:var(--ink-3)}
-.dg-walk-status:hover .dg-walk-addr{color:var(--ink)}
-.dg-walk-cap{position:absolute;left:0;right:0;bottom:clamp(40px,10vh,100px);box-sizing:border-box;max-width:1312px;margin:0 auto;padding:0 64px;opacity:0;transform:translate3d(0,26px,0);transition:opacity .6s ease,transform .9s var(--ease);pointer-events:none}
-.dg-walk-cap.is-on{opacity:1;transform:none}
-.dg-walk-cap h2{margin:0;max-width:12em;font-family:var(--f-display);font-weight:500;font-size:clamp(40px,5.6vw,84px);line-height:.98;letter-spacing:-.01em;text-wrap:balance}
-.dg-walk-cap p{margin:14px 0 0;max-width:30em;font-size:17.5px;line-height:1.6;color:var(--ink-2)}
-.dg-statsec{background:var(--ground)}
-.dg-statsec .dg-stats{padding-top:76px}
 
 /* ================= marquee ================= */
 .dg-marquee{position:relative;z-index:2;overflow:hidden;padding:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(30,3,10,.4);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -494,8 +461,6 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
 .dg-mbar{display:none;position:sticky;bottom:0;z-index:40;box-sizing:border-box;height:76px;margin-top:-76px;padding:0 12px 12px;pointer-events:none}
 .dg-mbar-in{pointer-events:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px;border-radius:4px;background:rgba(36,4,12,.94);border:1px solid rgba(242,226,216,.2);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:0 20px 40px -16px rgba(0,0,0,.6)}
 .dg-mbar .dg-btn{height:48px;padding:0 14px}
-.dg-mbar-in{transition:opacity .5s ease,transform .7s var(--ease)}
-.dg-root.is-walking .dg-mbar-in{opacity:0;transform:translate3d(0,130%,0);pointer-events:none}
 
 /* ================= responsive ================= */
 @media (min-width:901px){.dg-menu{display:none}}
@@ -590,17 +555,8 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
 .dg-big{margin-top:64px}
 .dg-foot-bot{padding-bottom:100px}
 .dg-mbar{display:block}
-.dg-walk-hero{padding:0 20px 112px}
-.dg-walk-cap{bottom:116px}
-.dg-walk-hero .dg-title{font-size:clamp(52px,15vw,96px)}
-.dg-walk-hero .dg-lead{font-size:15.5px;margin-top:18px}
-.dg-walk-hero .dg-ctas{margin-top:22px;gap:10px}
-.dg-walk-cap{padding:0 20px}
-.dg-walk-cap h2{font-size:clamp(36px,10vw,56px)}
-.dg-walk-cap p{font-size:16px}
 }
 @media (max-width:440px){
-.dg-walk-hero .dg-lead{display:none}
 .dg-ctas .dg-btn,.dg-vbtns .dg-btn{flex:1 1 100%}
 .dg-btn-sm{padding:0 14px}
 .dg-nav-right .dg-btn-sm{padding:0 12px}
@@ -618,12 +574,6 @@ html{scroll-behavior:auto}
 .dg-root.js .lv,.dg-root.js .dg-wi,.dg-root.js .sec .fu,.dg-root.js .sec .hi,.dg-root.js .sec .lr,.dg-root.js .dg-grow,.dg-root.js .dg-bw,.dg-root.js .dg-gi,.dg-root.js .dg-nav,.dg-root.js .dg-zoom,.dg-root.js .dg-lines span,.dg-root.js .sec .dg-stat::before{opacity:1 !important;transform:none !important;filter:none !important}
 .dg-root.js .dg-arch-clip,.dg-root.js .sec .ci{clip-path:none !important}
 .dg-gprev{display:none !important}
-.dg-walk{height:auto}
-.dg-walk-stage{position:relative;height:100vh;height:100svh}
-.dg-walk-l:not(:last-child),.dg-walk-cap{display:none}
-.dg-walk-l:last-child,.dg-walk-dim{opacity:1 !important}
-.dg-root .dg-walk-hero .lv,.dg-root .dg-walk-hero .dg-wi{opacity:1 !important;transform:none !important;filter:none !important}
-.dg-walk-hero{pointer-events:auto}
 }
 </style>
 </head>
@@ -675,21 +625,16 @@ html{scroll-behavior:auto}
 </header>
 
 <main id="main">
-<section class="dg-walk" id="top" data-walk aria-label="Dragosten, lenjerie în Turda">
-<div class="dg-walk-stage">
-<div class="dg-walk-layers" data-walk-layers>
-<!-- DRUMUL PÂNĂ LA STAND: câte un <div class="dg-walk-l"> pentru fiecare poză, în ordinea drumului.
-     Poți pune oricâte poze; lungimea derulării se potrivește singură.
-     Textul de pe o poză (opțional): data-titlu="..." și data-text="..." pe <div>.
-     Prima poză (strada) rămâne fără text. Ultima poză e standul: peste ea apar titlul și butoanele. -->
-<div class="dg-walk-l" aria-hidden="true"><img class="dg-walk-bg" src="img/drum-1-strada.webp" alt="" aria-hidden="true" decoding="async"><img class="dg-walk-img" src="img/drum-1-strada.webp" width="1125" height="2000" decoding="async" alt=""></div>
-<div class="dg-walk-l" aria-hidden="true" data-titlu="Calea Victoriei 100" data-text="Ne găsești în Complex Credo, în Turda."><img class="dg-walk-bg" src="img/drum-2-intrare.webp" alt="" aria-hidden="true" decoding="async"><img class="dg-walk-img" src="img/drum-2-intrare.webp" width="1450" height="2576" decoding="async" alt=""></div>
-<div class="dg-walk-l" aria-hidden="true" data-titlu="Intră în Complex Credo" data-text="Pe ușa de sub arcadă, apoi drept înainte."><img class="dg-walk-bg" src="img/drum-3-usa.webp" alt="" aria-hidden="true" decoding="async"><img class="dg-walk-img" src="img/drum-3-usa.webp" width="1450" height="2576" decoding="async" alt=""></div>
-<div class="dg-walk-l"><img class="dg-walk-bg" src="img/drum-4-culoar.webp" alt="" aria-hidden="true" decoding="async"><img class="dg-walk-img" src="img/drum-4-culoar.webp" width="1450" height="2576" decoding="async" alt="Standul Dragosten din Complex Credo, cu lenjerie, costume de baie, pijamale și halate expuse"></div>
+<section class="dg-hero" id="top" data-hero aria-label="Dragosten, lenjerie în Turda">
+<div class="dg-bg" aria-hidden="true">
+<div class="dg-blob dg-blob-a"></div>
+<div class="dg-blob dg-blob-b"></div>
+<div class="dg-lines"><span style="transition-delay:0ms"></span><span style="transition-delay:120ms"></span><span style="transition-delay:240ms"></span><span style="transition-delay:360ms"></span></div>
+<div class="dg-spot" data-spot></div>
+<svg class="dg-grain"><filter id="dgNoise"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#dgNoise)"/></svg>
 </div>
-<div class="dg-walk-shade" aria-hidden="true"></div>
-<div class="dg-walk-dim" aria-hidden="true"></div>
-<div class="dg-walk-hero" data-walk-hero>
+<div class="dg-inner">
+<div class="dg-copy" data-par="copy">
 <p class="dg-eyebrow lv" style="transition-delay:150ms"><span class="dg-eb-num">01</span><span class="dg-eb-line"></span>Stand de lenjerie · Complex Credo, Turda</p>
 <h1 class="dg-title">
 <span class="dg-ln"><span class="dg-w"><span class="dg-wi" style="transition-delay:260ms">Lenjerie</span></span></span>
@@ -701,12 +646,40 @@ html{scroll-behavior:auto}
 <a class="dg-btn dg-btn-primary" href="#gama">Descoperă gama<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 <a class="dg-btn dg-btn-ghost" href="tel:+40786030321"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-phone"/></svg>0786 030 321</a>
 </div>
-<a class="dg-walk-status lv" style="transition-delay:960ms" href="https://www.google.com/maps/dir/?api=1&amp;destination=Complex%20Credo%2C%20Calea%20Victoriei%20100%2C%20Turda&amp;destination_place_id=ChIJe59CG-xnSUcRxhypBrvcRpA" target="_blank" rel="noopener noreferrer"><span class="dg-card-status" data-status><span class="dg-dot"></span><span data-status-long>Luni–vineri 9–17, sâmbătă 9–14</span></span><span class="dg-walk-addr">Calea Victoriei 100, Turda · vezi traseul</span></a>
+<p class="dg-hand dg-hand-hero lv" style="transition-delay:1050ms"><svg width="34" height="22" viewBox="0 0 34 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 18C24 20 12 17 5 6"/><path d="M4 13 5 5 12 7"/></svg>sună-ne, răspundem noi</p>
+<p class="dg-micro lv" style="transition-delay:960ms"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-card"/></svg>Plătești cu cardul sau cu telefonul</p>
+</div>
+<div class="dg-visual">
+<div class="dg-arch-clip" style="transition-delay:300ms">
+<div class="dg-arch">
+<div class="dg-zoom" style="transition-delay:300ms">
+<img class="dg-photo" data-par="photo" src="img/stand-culoar.webp" width="1100" height="1467" fetchpriority="high" decoding="async" alt="Culoarul standului Dragosten din Complex Credo, cu halate, pijamale, costume de baie și sutiene expuse">
+</div>
+<div class="dg-tint"></div>
+<div class="dg-shade"></div>
+<span class="dg-chip">Standul nostru, fără filtru</span>
 </div>
 </div>
-</section>
-
-<section class="dg-sec dg-statsec" aria-label="Pe scurt">
+<div class="dg-badge-pos lv" style="transition-delay:1150ms">
+<div class="dg-badge">
+<svg class="dg-badge-ring" viewBox="0 0 160 160" aria-hidden="true">
+<defs><path id="dgRing" d="M80 80 m-60 0 a60 60 0 1 1 120 0 a60 60 0 1 1 -120 0"/></defs>
+<circle cx="80" cy="80" r="47" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="1"/>
+<text fill="currentColor" style="font-family:var(--f-body);font-size:11.5px;font-weight:600"><textPath href="#dgRing" textLength="372" lengthAdjust="spacing">LENJERIE ALEASĂ CU DRAG · TURDA · </textPath></text>
+</svg>
+<svg width="62" height="40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-bow"/></svg>
+</div>
+</div>
+<div class="dg-card-pos lv" style="transition-delay:1300ms">
+<a class="dg-card" href="https://www.google.com/maps/dir/?api=1&amp;destination=Complex%20Credo%2C%20Calea%20Victoriei%20100%2C%20Turda&amp;destination_place_id=ChIJe59CG-xnSUcRxhypBrvcRpA" target="_blank" rel="noopener noreferrer">
+<span class="dg-card-status" data-status><span class="dg-dot"></span><span data-status-long>Luni–vineri 9–17, sâmbătă 9–14</span></span>
+<span class="dg-card-title">Complex Credo</span>
+<span class="dg-card-sub">Calea Victoriei 100, Turda</span>
+<span class="dg-card-cta">Vezi traseul<span class="dg-card-arrow"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
+</a>
+</div>
+</div>
+</div>
 <div class="dg-stats sec" data-rv="stats">
 <div class="dg-stat fu" style="transition-delay:0ms"><span class="dg-stat-n" data-count="11">11</span><span class="dg-stat-l">mărci de încredere, de la Jolidon și Piera la Fiore și Lilly</span></div>
 <div class="dg-stat fu" style="transition-delay:130ms"><span class="dg-stat-n" data-count="9">9</span><span class="dg-stat-l">categorii, de la sutiene și body-uri la halate și pijamale</span></div>
@@ -1132,64 +1105,7 @@ html{scroll-behavior:auto}
   }
 
   /* ---------- navbar state, active link, parallax ---------- */
-  var hero = $('[data-walk]');
-  var wLayers = $$('.dg-walk-l'), wHero = $('[data-walk-hero]');
-  var WN = wLayers.length, wCur = -2, wArr = null;
-  /* textele se iau din data-titlu / data-text de pe fiecare poza; lungimea
-     derularii creste cu numarul de poze (60% din ecran pe poza) */
-  var wCaps = wLayers.map(function (l, i) {
-    var t = l.getAttribute('data-titlu'), p = l.getAttribute('data-text');
-    if ((!t && !p) || i === 0 || i === WN - 1) return null;
-    var c = document.createElement('div');
-    c.className = 'dg-walk-cap';
-    if (t) { var h = document.createElement('h2'); h.textContent = t; c.appendChild(h); }
-    if (p) { var q = document.createElement('p'); q.textContent = p; c.appendChild(q); }
-    wHero.parentNode.appendChild(c);
-    return c;
-  });
-  /* pe telefon fiecare poza primeste mai mult drum, ca un gest scurt de deget sa nu sara peste ea */
-  var wTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-  var wPer = wTouch ? 118 : 60;
-  if (hero && !reduce) { hero.style.height = (WN * wPer + 100) + 'vh'; hero.style.height = (WN * wPer + 100) + 'svh'; }
-  var wStage = hero ? hero.querySelector('.dg-walk-stage') : null;
-  var wPos = -1, wGoal = 0, wRaf = 0;
-  var wEase = function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
-  /* drumul: strada (fara text), intrarea, culoarul, apoi standul de ansamblu;
-     cand ajunge la stand apar titlul si butoanele, iar poza ramane in fundal
-     pana pleaca impreuna cu prima sectiune */
-  /* tinta vine din derulare; ce se vede o urmeaza lin, deci un gest rapid nu taie cadrele.
-     inaltimea scenei (nu a ferestrei) tine calculul stabil cand apare/dispare bara browserului */
-  function walk() {
-    var r = hero.getBoundingClientRect();
-    if (r.bottom < 0 && wPos >= WN) return;
-    var total = Math.max(1, hero.offsetHeight - (wStage ? wStage.offsetHeight : window.innerHeight));
-    wGoal = (clamp(-r.top, 0, total) / total) * WN;   // 0..WN: ultima unitate e oprirea pe stand
-    if (wPos < 0) { wPos = wGoal; walkDraw(wPos); return; }
-    if (!wRaf) wRaf = requestAnimationFrame(walkStep);
-  }
-  function walkStep() {
-    wRaf = 0;
-    var d = wGoal - wPos;
-    wPos = Math.abs(d) < 0.002 ? wGoal : wPos + d * (wTouch ? 0.07 : 0.12);
-    walkDraw(wPos);
-    if (wPos !== wGoal) wRaf = requestAnimationFrame(walkStep);
-  }
-  function walkDraw(pos) {
-    for (var i = 0; i < WN; i++) {
-      var d = pos - i, o, sc, last = i === WN - 1;
-      if (d < -1) { o = 0; sc = 1.08; }
-      else if (d < 0) { var t = wEase(d + 1); o = clamp((t - 0.3) / 0.7, 0, 1); sc = 1.08 - 0.08 * t; }
-      else if (last) { o = 1; sc = 1 + 0.05 * wEase(clamp(d, 0, 1)); }
-      else { var u = clamp(d, 0, 1); o = 1 - clamp((u - 0.5) / 0.5, 0, 1); sc = 1 + 0.24 * u; }
-      wLayers[i].style.opacity = o.toFixed(3);
-      wLayers[i].style.transform = 'scale(' + sc.toFixed(4) + ')';
-    }
-    var idx = -1;
-    for (var k = 1; k < WN - 1; k++) { var dk = pos - k; if (wCaps[k] && dk >= 0.15 && dk < 0.55) idx = k; }
-    if (idx !== wCur) { wCur = idx; wCaps.forEach(function (c, j) { if (c) c.classList.toggle('is-on', j === idx); }); }
-    var arr = pos >= WN - 1 + 0.15;
-    if (arr !== wArr) { wArr = arr; hero.classList.toggle('is-arrived', arr); wHero.classList.toggle('is-on', arr); root.classList.toggle('is-walking', !arr); }
-  }
+  var hero = $('[data-hero]'), copy = $('[data-par="copy"]'), photo = $('[data-par="photo"]');
   var speeds = $$('[data-speed]'), secs = $$('[data-nav]'), links = $$('.dg-link');
   var lastY = window.pageYOffset, ticking = false;
   function frame() {
@@ -1204,7 +1120,13 @@ html{scroll-behavior:auto}
     secs.forEach(function (s) { var r = s.getBoundingClientRect(); if (r.top <= probe && r.bottom > probe) act = s.getAttribute('data-nav'); });
     links.forEach(function (a) { a.classList.toggle('is-act', a.getAttribute('href') === '#' + act); });
     if (reduce) return;
-    walk();
+    var h = hero.offsetHeight || 1;
+    if (y < h * 1.3) {
+      var p = Math.min(1, y / h);
+      photo.style.transform = 'translate3d(0,' + (p * 90).toFixed(1) + 'px,0) scale(' + (1 + p * 0.08).toFixed(3) + ')';
+      copy.style.transform = p > 0 ? 'translate3d(0,' + (p * -80).toFixed(1) + 'px,0)' : '';
+      copy.style.opacity = p > 0 ? Math.max(0, 1 - p * 1.25).toFixed(3) : '';
+    }
     speeds.forEach(function (el) {
       var r = el.parentNode.getBoundingClientRect();
       if (r.bottom < -100 || r.top > vh + 100) return;
