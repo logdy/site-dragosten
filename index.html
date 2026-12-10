@@ -212,6 +212,11 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
 .dg-walk-l{position:absolute;inset:0;opacity:0;transform-origin:50% 55%;will-change:opacity,transform}
 .dg-walk-l:first-child{opacity:1}
 .dg-walk-l img,.dg-walk-svg{display:block;width:100%;height:100%;object-fit:cover}
+/* poza apare întreagă, netăiată; pe margini, aceeași poză estompată umple ecranul */
+.dg-walk-l .dg-walk-bg{position:absolute;inset:0;object-fit:cover;filter:blur(30px) brightness(.5) saturate(1.1);transform:scale(1.12)}
+.dg-walk-l .dg-walk-img{position:relative;object-fit:contain}
+@media (min-aspect-ratio:5/4){.dg-walk-l:last-child .dg-walk-img{object-position:80% 50%}}
+@media (max-aspect-ratio:2/3){.dg-walk-l .dg-walk-bg{display:none}.dg-walk-l .dg-walk-img{object-fit:cover}}
 .dg-walk-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(30,3,10,.9) 0%,rgba(30,3,10,.35) 36%,rgba(30,3,10,0) 60%),linear-gradient(to bottom,rgba(30,3,10,.55),rgba(30,3,10,0) 18%)}
 .dg-walk-dim{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(30,3,10,.86) 0%,rgba(30,3,10,.62) 46%,rgba(30,3,10,.25) 100%),linear-gradient(to top,rgba(30,3,10,.9),rgba(30,3,10,0) 55%);transition:opacity 1s ease}
 .dg-walk.is-arrived .dg-walk-dim{opacity:1}
@@ -677,10 +682,10 @@ html{scroll-behavior:auto}
      Poți pune oricâte poze; lungimea derulării se potrivește singură.
      Textul de pe o poză (opțional): data-titlu="..." și data-text="..." pe <div>.
      Prima poză (strada) rămâne fără text. Ultima poză e standul: peste ea apar titlul și butoanele. -->
-<div class="dg-walk-l" aria-hidden="true"><img src="img/drum-1-strada.webp" style="object-position:50% 68%" width="1100" height="1954" decoding="async" alt=""></div>
-<div class="dg-walk-l" aria-hidden="true" data-titlu="Calea Victoriei 100" data-text="Ne găsești în Complex Credo, în Turda."><img src="img/drum-2-intrare.webp" width="1100" height="1954" decoding="async" alt=""></div>
-<div class="dg-walk-l" aria-hidden="true" data-titlu="Intră în Complex Credo" data-text="Pe ușa de sub arcadă, apoi drept înainte."><img src="img/drum-3-usa.webp" width="1100" height="1954" decoding="async" alt=""></div>
-<div class="dg-walk-l"><img src="img/drum-4-culoar.webp" width="1100" height="1954" decoding="async" alt="Standul Dragosten din Complex Credo, cu lenjerie, costume de baie, pijamale și halate expuse"></div>
+<div class="dg-walk-l" aria-hidden="true"><img class="dg-walk-bg" src="img/drum-1-strada.webp" alt="" aria-hidden="true" decoding="async"><img class="dg-walk-img" src="img/drum-1-strada.webp" width="1125" height="2000" decoding="async" alt=""></div>
+<div class="dg-walk-l" aria-hidden="true" data-titlu="Calea Victoriei 100" data-text="Ne găsești în Complex Credo, în Turda."><img class="dg-walk-bg" src="img/drum-2-intrare.webp" alt="" aria-hidden="true" decoding="async"><img class="dg-walk-img" src="img/drum-2-intrare.webp" width="1450" height="2576" decoding="async" alt=""></div>
+<div class="dg-walk-l" aria-hidden="true" data-titlu="Intră în Complex Credo" data-text="Pe ușa de sub arcadă, apoi drept înainte."><img class="dg-walk-bg" src="img/drum-3-usa.webp" alt="" aria-hidden="true" decoding="async"><img class="dg-walk-img" src="img/drum-3-usa.webp" width="1450" height="2576" decoding="async" alt=""></div>
+<div class="dg-walk-l"><img class="dg-walk-bg" src="img/drum-4-culoar.webp" alt="" aria-hidden="true" decoding="async"><img class="dg-walk-img" src="img/drum-4-culoar.webp" width="1450" height="2576" decoding="async" alt="Standul Dragosten din Complex Credo, cu lenjerie, costume de baie, pijamale și halate expuse"></div>
 </div>
 <div class="dg-walk-shade" aria-hidden="true"></div>
 <div class="dg-walk-dim" aria-hidden="true"></div>
