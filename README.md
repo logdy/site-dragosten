@@ -2,19 +2,17 @@
 
 Site-ul **dragosten.ro** (pagină statică, publicată prin GitHub Pages).
 
-## Drumul până la noi (secțiunea `#drum`)
+## Zborul de la început (secțiunea `#top`)
 
-Patru fotografii arată drumul de pe stradă până la stand, ca și cum ai merge pe jos.
-Pe măsură ce derulezi, fiecare poză se apropie încet, cu un ușor legănat de pas.
-Un cerc auriu arată ce trebuie căutat (clădirea, ușa, standul).
-Butoanele „Înapoi” și „Mergi mai departe” sau cercurile 1–4 duc la un pas anume.
-„Sari peste drum” trece direct la secțiunea următoare.
+Site-ul începe cu un zbor de dronă, controlat din derulare: de deasupra străzii, în jos spre clădirea roșie, prin intrare și ușa de sticlă, până la stand.
+Cele patru fotografii sunt puse una în interiorul alteia, ca să pară o singură mișcare de cameră, fără tăieturi.
+În dreapta, cercurile 1–4 arată etapa curentă; un click pe ele duce direct acolo. „Sari peste zbor” trece la restul site-ului.
 
-- Pozele sunt `img/drum-1-strada.webp` … `img/drum-4-culoar.webp` (portret, 1080×1920).
-- Textul fiecărui pas stă direct în `index.html`, în `<li class="dg-route-step">`.
-- `data-focus="x y"` (procente) spune spre ce punct din poză se apropie camera.
-- Cercul se mută din `style="--x:…;--y:…;--d:…"` pe `<span class="dg-route-ring">`: poziție și diametru, în procente. Fără `span`, pasul nu are cerc.
-- Cu „reducerea mișcării” activată în telefon sau calculator, sau dacă bibliotecile GSAP/Lenis nu se încarcă, secțiunea apare ca o listă simplă cu cei patru pași, fără animație.
+- Pozele: `img/drum-1-strada.webp` … `img/drum-4-culoar.webp` (portret, 1080×1920).
+- `data-nest="stânga sus lățime"` pe fiecare `<figure class="dg-fly-shot">` spune unde stă poza în cea dinainte (fracții din poza-părinte).
+- Drumul camerei e în `FLY_KEYS` din `index.html` (progres, poză, centru x/y, zoom); textele apar după `data-cap="de la până la"`.
+- Pe calculator, fotografiile din „Standul Dragosten” trec prin fața ta pe orizontală când derulezi.
+- Cu „reducerea mișcării” activată sau fără GSAP/Lenis, începutul e o poză cu titlul și cei patru pași scriși sub ea, fără animație.
 
 ## Statistici de trafic (Umami)
 
@@ -48,7 +46,7 @@ Umami **nu** arată nume, telefon, email sau adresă IP. Este intenționat: așa
 
 | Eveniment | Când apare | Detaliu |
 |---|---|---|
-| `apel` | click pe un număr de telefon | `loc`: hero, meniu, bara-mobila, contact, subsol |
+| `apel` | click pe un număr de telefon | `loc`: zbor, meniu, bara-mobila, contact, subsol |
 | `traseu` | click pe „Traseu” / Google Maps | `loc`, ca mai sus |
 | `email` | click pe adresa de email | `loc` |
 | `recenzie-google` | click pe „Lasă-ne o recenzie” | |
@@ -58,8 +56,8 @@ Umami **nu** arată nume, telefon, email sau adresă IP. Este intenționat: așa
 | `site-marca` | click pe „Site oficial” la o marcă | `marca` |
 | `link-extern` | click pe alt link către exterior | `site` |
 | `calculator-marime` | folosește calculatorul de mărime | o dată pe vizită; mărimile introduse **nu** se trimit |
-| `sari-peste-drum` | apasă „Sari peste drum” în secțiunea Drumul până la noi | |
-| `sectiune-…` | a ajuns până la o secțiune (drum, despre, gama, marci, marimea-ta, standul, contact) | o dată pe vizită; arată cât de departe derulează oamenii |
+| `sari-peste-zbor` | apasă „Sari peste zbor” în zborul de la început | |
+| `sectiune-…` | a ajuns până la o secțiune (despre, gama, marci, marimea-ta, standul, contact) | o dată pe vizită; arată cât de departe derulează oamenii |
 
 ### Reclame și coduri QR
 
