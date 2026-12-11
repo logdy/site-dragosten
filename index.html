@@ -22,11 +22,10 @@
 <link rel="preload" href="fonts/bodoni-moda-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/bodoni-moda-latin-ext-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/albert-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preload" href="img/drum-1-strada.webp" as="image" fetchpriority="high">
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/vendor/lenis.min.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"Dragosten","legalName":"DRAGOSTEN S.R.L.","vatID":"RO15821713","taxID":"15821713","url":"https://dragosten.ro/","image":"https://dragosten.ro/img/stand-culoar.webp","priceRange":"$$","description":"Stand de lenjerie intimă, pijamale, halate, ciorapi și șosete în Complex Credo, Turda.","address":{"@type":"PostalAddress","streetAddress":"Calea Victoriei 100, Complex Credo","addressLocality":"Turda","postalCode":"401023","addressRegion":"Cluj","addressCountry":"RO"},"geo":{"@type":"GeoCoordinates","latitude":46.557258,"longitude":23.8081229},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"14:00"}],"hasMap":"https://www.google.com/maps/place/?q=place_id:ChIJe59CG-xnSUcRxhypBrvcRpA","telephone":"+40786030321","paymentAccepted":"Numerar, card, plată cu telefonul (NFC)","brand":[{"@type":"Brand","name":"Jolidon"},{"@type":"Brand","name":"Piera"},{"@type":"Brand","name":"Vivora"},{"@type":"Brand","name":"Mr.Big"},{"@type":"Brand","name":"Fiore"},{"@type":"Brand","name":"Infiore"},{"@type":"Brand","name":"Lilly"},{"@type":"Brand","name":"Mondex"},{"@type":"Brand","name":"Lores"},{"@type":"Brand","name":"Uniconf"},{"@type":"Brand","name":"Ciserom"}]}</script>
 <style>
 /* ================= fonts (self-hosted) ================= */
@@ -394,7 +393,7 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
 
 /* live: pinned stage, every photo a layer of one continuous camera move */
 .dg-fly.is-live .dg-fly-stage{height:100vh;height:100svh;min-height:0;padding:0;display:block;background:#140308}
-.dg-fly.is-live .dg-fly-world{z-index:0;inset:-4%;height:auto;transform-origin:50% 50%;will-change:transform,filter}
+.dg-fly.is-live .dg-fly-world{z-index:0;inset:-4%;height:auto;transform-origin:50% 50%;will-change:transform}
 .dg-fly.is-live .dg-fly-shot{display:block;position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;will-change:transform,opacity;backface-visibility:hidden;opacity:0;visibility:hidden}
 .dg-fly.is-live .dg-fly-shot:first-child{inset:auto;opacity:1;visibility:visible}
 .dg-fly.is-live .dg-fly-shot:not(:first-child){-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
@@ -442,10 +441,12 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
 .dg-fly-stop:focus-visible{outline:none}
 .dg-fly-stop:focus-visible b{outline:2px solid var(--gold);outline-offset:3px}
 
-.dg-fly.is-live .dg-fly-skip{display:inline-flex;align-items:center;position:absolute;z-index:4;right:max(24px,calc((100vw - 1312px)/2 + 40px));bottom:clamp(40px,8vh,84px);min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(243,225,216,.35);background:rgba(20,3,8,.4);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .4s ease,opacity .5s ease}
+.dg-fly.is-live .dg-fly-skip{display:inline-flex;align-items:center;position:absolute;z-index:4;right:max(24px,calc((100vw - 1312px)/2 + 40px));bottom:clamp(40px,8vh,84px);min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(243,225,216,.35);background:rgba(20,3,8,.62);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;transition:background .4s ease,opacity .5s ease}
 .dg-fly-skip:hover{background:rgba(20,3,8,.7)}
 .dg-fly.is-end .dg-fly-skip{opacity:0;pointer-events:none}
 .dg-root.fly-on .dg-mbar{display:none}
+/* over a moving picture a live backdrop blur costs every frame, so the bar goes solid instead */
+.dg-root.fly-on .dg-nav{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(36,6,13,.94)}
 
 .dg-sec-stats{position:relative;background:var(--ground)}
 .dg-sec-stats .dg-stats{padding-top:72px}
@@ -625,9 +626,9 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
 <div class="dg-fly-stage">
 <div class="dg-fly-world">
 <figure class="dg-fly-shot"><img src="img/drum-1-strada.webp" width="1080" height="1920" fetchpriority="high" decoding="async" alt="Clădirea cu fațada roșie de pe Calea Victoriei 100, cu restaurantul Mititei de Someșeni la parter"></figure>
-<figure class="dg-fly-shot" data-nest="0.297 0.524 0.24"><img src="img/drum-2-intrare.webp" width="1080" height="1920" decoding="async" alt="Intrarea de sub acoperiș, cu ușa de sticlă în ramă roșie"></figure>
-<figure class="dg-fly-shot" data-nest="0.235 0.455 0.29"><img src="img/drum-3-usa.webp" width="1080" height="1920" decoding="async" alt="Ușa de sticlă din interiorul complexului, cu lenjerie la vedere"></figure>
-<figure class="dg-fly-shot" data-nest="0.27 0.47 0.4"><img src="img/drum-4-culoar.webp" width="1080" height="1920" decoding="async" alt="Standul Dragosten pe culoar, cu un manechin în halat și pijama la intrare"></figure>
+<figure class="dg-fly-shot" data-nest="0.297 0.524 0.24"><img src="img/drum-2-intrare.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Intrarea de sub acoperiș, cu ușa de sticlă în ramă roșie"></figure>
+<figure class="dg-fly-shot" data-nest="0.235 0.455 0.29"><img src="img/drum-3-usa.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Ușa de sticlă din interiorul complexului, cu lenjerie la vedere"></figure>
+<figure class="dg-fly-shot" data-nest="0.27 0.47 0.4"><img src="img/drum-4-culoar.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Standul Dragosten pe culoar, cu un manechin în halat și pijama la intrare"></figure>
 </div>
 <div class="dg-fly-shade" aria-hidden="true"></div>
 <div class="dg-fly-hud" aria-hidden="true"><i class="dg-c dg-c-tl"></i><i class="dg-c dg-c-tr"></i><i class="dg-c dg-c-bl"></i><i class="dg-c dg-c-br"></i><i class="dg-fly-aim"></i></div>
@@ -700,9 +701,9 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
 </dl>
 </div>
 <div class="dg-collage sec" data-rv="aboutC">
-<div class="dg-cf dg-cf-a ci" data-cap="costume de baie și pijamale"><div class="dg-frame"><img src="img/g-body.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="Peretele standului: sus costume de baie, dedesubt sutiene, pijamale și halate"></div></div>
-<div class="dg-cf dg-cf-b ci" data-cap="sutiene la fereastră"><div class="dg-frame"><img src="img/g-fereastra.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="Sutiene și chiloți expuse la fereastra standului"></div></div>
-<div class="dg-cf dg-cf-c ci" data-cap="halate pufoase"><div class="dg-frame"><img src="img/g-halate.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="Halate pufoase și cămăși de noapte pe umerașe"></div></div>
+<div class="dg-cf dg-cf-a ci" data-cap="costume de baie și pijamale"><div class="dg-frame"><img src="img/g-body.webp" srcset="img/g-body-sm.webp 640w, img/g-body.webp 1050w" sizes="(max-width:900px) 46vw, 420px" width="1050" height="1400" loading="lazy" decoding="async" alt="Peretele standului: sus costume de baie, dedesubt sutiene, pijamale și halate"></div></div>
+<div class="dg-cf dg-cf-b ci" data-cap="sutiene la fereastră"><div class="dg-frame"><img src="img/g-fereastra.webp" srcset="img/g-fereastra-sm.webp 720w, img/g-fereastra.webp 1400w" sizes="(max-width:900px) 92vw, 720px" width="1400" height="1050" loading="lazy" decoding="async" alt="Sutiene și chiloți expuse la fereastra standului"></div></div>
+<div class="dg-cf dg-cf-c ci" data-cap="halate pufoase"><div class="dg-frame"><img src="img/g-halate.webp" srcset="img/g-halate-sm.webp 640w, img/g-halate.webp 1050w" sizes="(max-width:900px) 46vw, 420px" width="1050" height="1400" loading="lazy" decoding="async" alt="Halate pufoase și cămăși de noapte pe umerașe"></div></div>
 <div class="dg-cpill-pos fu"><a class="dg-cpill" href="#marimi">Află-ți mărimea de sutien</a></div>
 </div>
 </div>
@@ -721,15 +722,15 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
 </div>
 </div>
 <ol class="dg-glist" data-glist>
-<li class="dg-grow" data-rv="c0"><button type="button" class="dg-gbtn"><span class="dg-gthumb"><img src="img/c-sutiene.webp" width="733" height="1100" loading="lazy" decoding="async" alt=""></span><span class="dg-gname">Sutiene</span><span class="dg-gdesc">Push-up, cu sau fără armătură, din dantelă ori microfibră netedă. Modele și pentru cupe mari.<span class="dg-gtags"><span class="dg-gtag">Push-up</span><span class="dg-gtag">Fără armătură</span><span class="dg-gtag">Cupe mari</span></span></span></button></li>
-<li class="dg-grow" data-rv="c1"><button type="button" class="dg-gbtn"><span class="dg-gthumb"><img src="img/c-chiloti.webp" width="733" height="1100" loading="lazy" decoding="async" alt=""></span><span class="dg-gname">Chiloți</span><span class="dg-gdesc">Slip, tanga, brazilieni și talie înaltă, din bumbac, microfibră sau dantelă.<span class="dg-gtags"><span class="dg-gtag">Tanga</span><span class="dg-gtag">Brazilieni</span><span class="dg-gtag">Talie înaltă</span></span></span></button></li>
-<li class="dg-grow" data-rv="c2"><button type="button" class="dg-gbtn"><span class="dg-gthumb"><img src="img/c-body.webp" width="733" height="1100" loading="lazy" decoding="async" alt=""></span><span class="dg-gname">Body-uri și costume de baie</span><span class="dg-gdesc">Body-uri care se poartă și pe sub haine, plus costume de baie întregi, uni sau cu imprimeu.<span class="dg-gtags"><span class="dg-gtag">Body</span><span class="dg-gtag">Costum întreg</span><span class="dg-gtag">Imprimeu</span></span></span></button></li>
-<li class="dg-grow" data-rv="c3"><button type="button" class="dg-gbtn"><span class="dg-gthumb"><img src="img/c-noapte.webp" width="818" height="1100" loading="lazy" decoding="async" alt=""></span><span class="dg-gname">Lenjerie de noapte</span><span class="dg-gdesc">Cămăși de noapte, neglijeuri din dantelă și capoate din satin.<span class="dg-gtags"><span class="dg-gtag">Satin</span><span class="dg-gtag">Dantelă</span><span class="dg-gtag">Capoate</span></span></span></button></li>
-<li class="dg-grow" data-rv="c4"><button type="button" class="dg-gbtn"><span class="dg-gthumb"><img src="img/c-pijamale.webp" width="733" height="1100" loading="lazy" decoding="async" alt=""></span><span class="dg-gname">Pijamale</span><span class="dg-gdesc">Pijamale și cămăși de noapte din bumbac, cu mânecă lungă sau scurtă, pentru femei și bărbați.<span class="dg-gtags"><span class="dg-gtag">Bumbac</span><span class="dg-gtag">Damă</span><span class="dg-gtag">Bărbați</span></span></span></button></li>
-<li class="dg-grow" data-rv="c5"><button type="button" class="dg-gbtn"><span class="dg-gthumb"><img src="img/c-halate.webp" width="619" height="1100" loading="lazy" decoding="async" alt=""></span><span class="dg-gname">Halate</span><span class="dg-gdesc">Halate pufoase pentru sezonul rece, cu glugă sau cu guler, pentru femei și bărbați.<span class="dg-gtags"><span class="dg-gtag">Pufoase</span><span class="dg-gtag">Cu glugă</span><span class="dg-gtag">Bărbați</span></span></span></button></li>
-<li class="dg-grow" data-rv="c6"><button type="button" class="dg-gbtn"><span class="dg-gthumb"><img src="img/c-ciorapi.webp" width="733" height="1100" loading="lazy" decoding="async" alt=""></span><span class="dg-gname">Ciorapi și dresuri</span><span class="dg-gdesc">Ciorapi fini și dresuri groase, simple sau cu model, dresuri pentru fetițe și șosete pentru toată familia.<span class="dg-gtags"><span class="dg-gtag">Dresuri</span><span class="dg-gtag">Cu model</span><span class="dg-gtag">Șosete</span></span></span></button></li>
-<li class="dg-grow" data-rv="c7"><button type="button" class="dg-gbtn"><span class="dg-gthumb"><img src="img/c-barbati.webp" width="619" height="1100" loading="lazy" decoding="async" alt=""></span><span class="dg-gname">Pentru bărbați</span><span class="dg-gdesc">Boxeri, slipi și tanga la cutie, maiouri și șosete.<span class="dg-gtags"><span class="dg-gtag">Boxeri</span><span class="dg-gtag">Slipi</span><span class="dg-gtag">Maiouri</span></span></span></button></li>
-<li class="dg-grow" data-rv="c8"><button type="button" class="dg-gbtn"><span class="dg-gthumb"><img src="img/c-maiouri.webp" width="733" height="1100" loading="lazy" decoding="async" alt=""></span><span class="dg-gname">Furouri și maiouri</span><span class="dg-gdesc">Furouri cu sutien inclus, maiouri din bumbac și piese care modelează discret.<span class="dg-gtags"><span class="dg-gtag">Cu sutien</span><span class="dg-gtag">Bumbac</span><span class="dg-gtag">Modelatoare</span></span></span></button></li>
+<li class="dg-grow" data-rv="c0"><button type="button" class="dg-gbtn"><span class="dg-gthumb"><img src="img/c-sutiene-xs.webp" width="200" height="300" loading="lazy" decoding="async" alt=""></span><span class="dg-gname">Sutiene</span><span class="dg-gdesc">Push-up, cu sau fără armătură, din dantelă ori microfibră netedă. Modele și pentru cupe mari.<span class="dg-gtags"><span class="dg-gtag">Push-up</span><span class="dg-gtag">Fără armătură</span><span class="dg-gtag">Cupe mari</span></span></span></button></li>
+<li class="dg-grow" data-rv="c1"><button type="button" class="dg-gbtn"><span class="dg-gthumb"><img src="img/c-chiloti-xs.webp" width="200" height="300" loading="lazy" decoding="async" alt=""></span><span class="dg-gname">Chiloți</span><span class="dg-gdesc">Slip, tanga, brazilieni și talie înaltă, din bumbac, microfibră sau dantelă.<span class="dg-gtags"><span class="dg-gtag">Tanga</span><span class="dg-gtag">Brazilieni</span><span class="dg-gtag">Talie înaltă</span></span></span></button></li>
+<li class="dg-grow" data-rv="c2"><button type="button" class="dg-gbtn"><span class="dg-gthumb"><img src="img/c-body-xs.webp" width="200" height="300" loading="lazy" decoding="async" alt=""></span><span class="dg-gname">Body-uri și costume de baie</span><span class="dg-gdesc">Body-uri care se poartă și pe sub haine, plus costume de baie întregi, uni sau cu imprimeu.<span class="dg-gtags"><span class="dg-gtag">Body</span><span class="dg-gtag">Costum întreg</span><span class="dg-gtag">Imprimeu</span></span></span></button></li>
+<li class="dg-grow" data-rv="c3"><button type="button" class="dg-gbtn"><span class="dg-gthumb"><img src="img/c-noapte-xs.webp" width="200" height="269" loading="lazy" decoding="async" alt=""></span><span class="dg-gname">Lenjerie de noapte</span><span class="dg-gdesc">Cămăși de noapte, neglijeuri din dantelă și capoate din satin.<span class="dg-gtags"><span class="dg-gtag">Satin</span><span class="dg-gtag">Dantelă</span><span class="dg-gtag">Capoate</span></span></span></button></li>
+<li class="dg-grow" data-rv="c4"><button type="button" class="dg-gbtn"><span class="dg-gthumb"><img src="img/c-pijamale-xs.webp" width="200" height="300" loading="lazy" decoding="async" alt=""></span><span class="dg-gname">Pijamale</span><span class="dg-gdesc">Pijamale și cămăși de noapte din bumbac, cu mânecă lungă sau scurtă, pentru femei și bărbați.<span class="dg-gtags"><span class="dg-gtag">Bumbac</span><span class="dg-gtag">Damă</span><span class="dg-gtag">Bărbați</span></span></span></button></li>
+<li class="dg-grow" data-rv="c5"><button type="button" class="dg-gbtn"><span class="dg-gthumb"><img src="img/c-halate-xs.webp" width="200" height="355" loading="lazy" decoding="async" alt=""></span><span class="dg-gname">Halate</span><span class="dg-gdesc">Halate pufoase pentru sezonul rece, cu glugă sau cu guler, pentru femei și bărbați.<span class="dg-gtags"><span class="dg-gtag">Pufoase</span><span class="dg-gtag">Cu glugă</span><span class="dg-gtag">Bărbați</span></span></span></button></li>
+<li class="dg-grow" data-rv="c6"><button type="button" class="dg-gbtn"><span class="dg-gthumb"><img src="img/c-ciorapi-xs.webp" width="200" height="300" loading="lazy" decoding="async" alt=""></span><span class="dg-gname">Ciorapi și dresuri</span><span class="dg-gdesc">Ciorapi fini și dresuri groase, simple sau cu model, dresuri pentru fetițe și șosete pentru toată familia.<span class="dg-gtags"><span class="dg-gtag">Dresuri</span><span class="dg-gtag">Cu model</span><span class="dg-gtag">Șosete</span></span></span></button></li>
+<li class="dg-grow" data-rv="c7"><button type="button" class="dg-gbtn"><span class="dg-gthumb"><img src="img/c-barbati-xs.webp" width="200" height="355" loading="lazy" decoding="async" alt=""></span><span class="dg-gname">Pentru bărbați</span><span class="dg-gdesc">Boxeri, slipi și tanga la cutie, maiouri și șosete.<span class="dg-gtags"><span class="dg-gtag">Boxeri</span><span class="dg-gtag">Slipi</span><span class="dg-gtag">Maiouri</span></span></span></button></li>
+<li class="dg-grow" data-rv="c8"><button type="button" class="dg-gbtn"><span class="dg-gthumb"><img src="img/c-maiouri-xs.webp" width="200" height="300" loading="lazy" decoding="async" alt=""></span><span class="dg-gname">Furouri și maiouri</span><span class="dg-gdesc">Furouri cu sutien inclus, maiouri din bumbac și piese care modelează discret.<span class="dg-gtags"><span class="dg-gtag">Cu sutien</span><span class="dg-gtag">Bumbac</span><span class="dg-gtag">Modelatoare</span></span></span></button></li>
 <li class="dg-gprev" data-gprev aria-hidden="true"><div class="dg-gprev-in">
 <img src="img/c-sutiene.webp" width="733" height="1100" loading="lazy" decoding="async" alt=""><img src="img/c-chiloti.webp" width="733" height="1100" loading="lazy" decoding="async" alt=""><img src="img/c-body.webp" width="733" height="1100" loading="lazy" decoding="async" alt=""><img src="img/c-noapte.webp" width="818" height="1100" loading="lazy" decoding="async" alt=""><img src="img/c-pijamale.webp" width="733" height="1100" loading="lazy" decoding="async" alt=""><img src="img/c-halate.webp" width="619" height="1100" loading="lazy" decoding="async" alt=""><img src="img/c-ciorapi.webp" width="733" height="1100" loading="lazy" decoding="async" alt=""><img src="img/c-barbati.webp" width="619" height="1100" loading="lazy" decoding="async" alt=""><img src="img/c-maiouri.webp" width="733" height="1100" loading="lazy" decoding="async" alt="">
 </div></li>
@@ -794,7 +795,7 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
 <div class="dg-bc-body"><h3 class="dg-bc-name">Infiore</h3><span class="dg-bc-cat">Sutiene</span><span class="dg-bc-note">Le găsești la stand</span></div>
 </article></div>
 <div class="dg-bw is-wide" data-rv="b9"><article class="dg-bc">
-<div class="dg-bc-media"><img src="img/g-colt.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="Rafturile standului cu lenjerie la cutie, ciorapi și șosete"></div>
+<div class="dg-bc-media"><img src="img/g-colt.webp" srcset="img/g-colt-sm.webp 640w, img/g-colt.webp 1050w" sizes="(max-width:900px) 46vw, 420px" width="1050" height="1400" loading="lazy" decoding="async" alt="Rafturile standului cu lenjerie la cutie, ciorapi și șosete"></div>
 <span class="dg-bc-chip">Foto: la stand</span>
 <div class="dg-bc-body"><h3 class="dg-bc-name">Uniconf și Ciserom</h3><span class="dg-bc-cat">Producători români de lenjerie, ciorapi și șosete</span><span class="dg-bc-links"><a class="dg-bc-link" href="https://ciserom.ro/" target="_blank" rel="noopener noreferrer">ciserom.ro</a><span class="dg-bc-note">Uniconf la stand</span></span></div>
 </article></div>
@@ -858,14 +859,14 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
 <div class="dg-head-r fu"><p>Fotografii din stand, din Complex Credo. Apasă pe oricare ca s-o vezi la dimensiune mare.</p></div>
 </div>
 <div class="dg-ggrid">
-<div class="dg-gi gp1" data-rv="g0"><button type="button" class="dg-gb" data-gal><img src="img/g-perete.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="Peretele cu costume de baie și halate de satin"><span class="dg-gcap">Costume de baie și halate de satin</span></button></div>
-<div class="dg-gi gp2" data-rv="g1"><button type="button" class="dg-gb" data-gal><img src="img/a-bodies.webp" width="900" height="674" loading="lazy" decoding="async" alt="Costume de baie cu imprimeu zebră"><span class="dg-gcap">Costume de baie cu imprimeu zebră</span></button></div>
-<div class="dg-gi gp3" data-rv="g2"><button type="button" class="dg-gb" data-gal><img src="img/g-bar.webp" width="1400" height="1046" loading="lazy" decoding="async" alt="Sutiene și furouri, deasupra raftului cu dresuri"><span class="dg-gcap">Sutiene și furouri, deasupra raftului cu dresuri</span></button></div>
-<div class="dg-gi gp4" data-rv="g3"><button type="button" class="dg-gb" data-gal><img src="img/g-halate.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="Halate pufoase și cămăși de noapte"><span class="dg-gcap">Halate pufoase și cămăși de noapte</span></button></div>
-<div class="dg-gi gp5" data-rv="g4"><button type="button" class="dg-gb" data-gal><img src="img/g-colt.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="Colțul cu dresuri și lenjerie la cutie"><span class="dg-gcap">Colțul cu dresuri și lenjerie la cutie</span></button></div>
-<div class="dg-gi gp6" data-rv="g5"><button type="button" class="dg-gb" data-gal><img src="img/g-piera.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="Piera, în roșu și nude"><span class="dg-gcap">Piera, în roșu și nude</span></button></div>
-<div class="dg-gi gp7" data-rv="g6"><button type="button" class="dg-gb" data-gal><img src="img/g-ciorapi.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="Ciorapi și șosete, pe tot peretele"><span class="dg-gcap">Ciorapi și șosete, pe tot peretele</span></button></div>
-<div class="dg-gi gp8" data-rv="g7"><button type="button" class="dg-gb" data-gal><img src="img/g-pijamale.webp" width="1050" height="1400" loading="lazy" decoding="async" alt="Pijamale din bumbac și chiloți"><span class="dg-gcap">Pijamale din bumbac și chiloți</span></button></div>
+<div class="dg-gi gp1" data-rv="g0"><button type="button" class="dg-gb" data-gal><img src="img/g-perete.webp" srcset="img/g-perete-sm.webp 640w, img/g-perete.webp 1050w" sizes="(max-width:900px) 46vw, 420px" width="1050" height="1400" loading="lazy" decoding="async" alt="Peretele cu costume de baie și halate de satin"><span class="dg-gcap">Costume de baie și halate de satin</span></button></div>
+<div class="dg-gi gp2" data-rv="g1"><button type="button" class="dg-gb" data-gal><img src="img/a-bodies.webp" srcset="img/a-bodies-sm.webp 720w, img/a-bodies.webp 900w" sizes="(max-width:900px) 92vw, 720px" width="900" height="674" loading="lazy" decoding="async" alt="Costume de baie cu imprimeu zebră"><span class="dg-gcap">Costume de baie cu imprimeu zebră</span></button></div>
+<div class="dg-gi gp3" data-rv="g2"><button type="button" class="dg-gb" data-gal><img src="img/g-bar.webp" srcset="img/g-bar-sm.webp 720w, img/g-bar.webp 1400w" sizes="(max-width:900px) 92vw, 720px" width="1400" height="1046" loading="lazy" decoding="async" alt="Sutiene și furouri, deasupra raftului cu dresuri"><span class="dg-gcap">Sutiene și furouri, deasupra raftului cu dresuri</span></button></div>
+<div class="dg-gi gp4" data-rv="g3"><button type="button" class="dg-gb" data-gal><img src="img/g-halate.webp" srcset="img/g-halate-sm.webp 640w, img/g-halate.webp 1050w" sizes="(max-width:900px) 46vw, 420px" width="1050" height="1400" loading="lazy" decoding="async" alt="Halate pufoase și cămăși de noapte"><span class="dg-gcap">Halate pufoase și cămăși de noapte</span></button></div>
+<div class="dg-gi gp5" data-rv="g4"><button type="button" class="dg-gb" data-gal><img src="img/g-colt.webp" srcset="img/g-colt-sm.webp 640w, img/g-colt.webp 1050w" sizes="(max-width:900px) 46vw, 420px" width="1050" height="1400" loading="lazy" decoding="async" alt="Colțul cu dresuri și lenjerie la cutie"><span class="dg-gcap">Colțul cu dresuri și lenjerie la cutie</span></button></div>
+<div class="dg-gi gp6" data-rv="g5"><button type="button" class="dg-gb" data-gal><img src="img/g-piera.webp" srcset="img/g-piera-sm.webp 640w, img/g-piera.webp 1050w" sizes="(max-width:900px) 46vw, 420px" width="1050" height="1400" loading="lazy" decoding="async" alt="Piera, în roșu și nude"><span class="dg-gcap">Piera, în roșu și nude</span></button></div>
+<div class="dg-gi gp7" data-rv="g6"><button type="button" class="dg-gb" data-gal><img src="img/g-ciorapi.webp" srcset="img/g-ciorapi-sm.webp 640w, img/g-ciorapi.webp 1050w" sizes="(max-width:900px) 46vw, 420px" width="1050" height="1400" loading="lazy" decoding="async" alt="Ciorapi și șosete, pe tot peretele"><span class="dg-gcap">Ciorapi și șosete, pe tot peretele</span></button></div>
+<div class="dg-gi gp8" data-rv="g7"><button type="button" class="dg-gb" data-gal><img src="img/g-pijamale.webp" srcset="img/g-pijamale-sm.webp 640w, img/g-pijamale.webp 1050w" sizes="(max-width:900px) 46vw, 420px" width="1050" height="1400" loading="lazy" decoding="async" alt="Pijamale din bumbac și chiloți"><span class="dg-gcap">Pijamale din bumbac și chiloți</span></button></div>
 </div>
 </div>
 </section>
@@ -1046,7 +1047,20 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
     var win = caps.map(function (c) { return c.getAttribute('data-cap').split(' ').map(Number); });
 
     fly.classList.add('is-live');
-    shots.forEach(function (f) { var im = $('img', f); if (im) im.loading = 'eager'; });
+    // photo 1 comes first; the rest load once the page is in, and are decoded before the dive reaches them
+    var warmed = false;
+    function warm() {
+      if (warmed) return;
+      warmed = true;
+      shots.forEach(function (f) {
+        var im = $('img', f);
+        if (!im) return;
+        im.loading = 'eager';
+        if (im.decode) im.decode().catch(function () {});
+      });
+    }
+    if (document.readyState === 'complete') warm();
+    else { window.addEventListener('load', warm, { once: true }); window.addEventListener('scroll', warm, { once: true, passive: true }); }
 
     // rail: four numbered stops with a gold line that fills as you fly
     rail.innerHTML = '<i></i>';
@@ -1116,7 +1130,7 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
     }
 
     var smooth = function (e0, e1, x) { var t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
-    var last = null, roll = 0, blur = 0, curStop = -1, lastP = -1, flyOn = false;
+    var last = null, roll = 0, curStop = -1, lastP = -1, lastCam = '', flyOn = false;
     function render(time, dt) {
       var r = stage.getBoundingClientRect();
       var onScreen = r.bottom > window.innerHeight * 0.35 && r.top < window.innerHeight * 0.5;
@@ -1124,31 +1138,9 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
       if (r.bottom <= 0 || r.top >= window.innerHeight) { last = null; return; }
       var p = proxy.p, c = camera(p);
       var S = vw / c.w, left = c.x - c.w / 2, top = c.y - c.w * (vh / vw) / 2;
-      var ops = [];
-      for (var k = 0; k < N; k++) ops.push(k === 0 ? 1 : smooth(0.6, 0.97, T[k].s * coverW / c.w));
-      for (k = 0; k < N; k++) {
-        var covered = false;
-        for (var j = k + 1; j < N; j++) if (ops[j] >= 1 && T[j].s * coverW / c.w >= 1.1) covered = true;
-        var el = shots[k], show = ops[k] > 0.001 && !covered;
-        el.style.visibility = show ? 'visible' : 'hidden';
-        if (!show) continue;
-        el.style.opacity = ops[k].toFixed(3);
-        el.style.transform = 'translate3d(' + ((T[k].x - left) * S).toFixed(2) + 'px,' + ((T[k].y - top) * S).toFixed(2) + 'px,0) scale(' + (T[k].s * S).toFixed(5) + ')';
-      }
-
-      // the drone: it hovers, banks into sideways moves and blurs a little when it dives fast
-      var sec = Math.max(dt, 8) / 1000, amp = small ? 0.6 : 1;
-      var vx = 0, vz = 0;
-      if (last) { vx = (c.x - last.x) * S / sec; vz = Math.abs(Math.log(c.w / last.w)) / sec; }
-      last = c;
-      roll += (clamp(-vx * 0.0016, -2.2, 2.2) - roll) * 0.08;
-      blur += ((small ? 0 : clamp(vz * 1.6, 0, 3)) - blur) * 0.2;
-      var hx = (3.2 * Math.sin(time * 0.83) + 1.5 * Math.sin(time * 2.1 + 1.3)) * amp;
-      var hy = (2.6 * Math.sin(time * 1.07 + 0.4) + 1.1 * Math.sin(time * 2.7)) * amp;
-      var hr = 0.22 * Math.sin(time * 0.61) * amp + roll;
-      world.style.transform = 'translate3d(' + hx.toFixed(2) + 'px,' + hy.toFixed(2) + 'px,0) rotate(' + hr.toFixed(3) + 'deg)';
-      world.style.filter = blur > 0.15 ? 'blur(' + blur.toFixed(2) + 'px)' : '';
-
+      var camKey = c.x.toFixed(1) + ',' + c.y.toFixed(1) + ',' + c.w.toFixed(2);
+      if (camKey !== lastCam) { lastCam = camKey; drawShots(S, left, top, c.w); }
+      hover(time, dt, c, S);
       if (Math.abs(p - lastP) < 0.0004) return;
       lastP = p;
       caps.forEach(function (el, i) { el.classList.toggle('is-on', p >= win[i][0] && p < win[i][1]); });
@@ -1165,8 +1157,32 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
       }
       rail.style.setProperty('--fill', clamp(p / 0.96, 0, 1).toFixed(3));
     }
+    function drawShots(S, left, top, w) {
+      var ops = [];
+      for (var k = 0; k < N; k++) ops.push(k === 0 ? 1 : smooth(0.6, 0.97, T[k].s * coverW / w));
+      for (k = 0; k < N; k++) {
+        var covered = false;
+        for (var j = k + 1; j < N; j++) if (ops[j] >= 1 && T[j].s * coverW / w >= 1.1) covered = true;
+        var el = shots[k], show = ops[k] > 0.001 && !covered;
+        el.style.visibility = show ? 'visible' : 'hidden';
+        if (!show) continue;
+        el.style.opacity = ops[k].toFixed(3);
+        el.style.transform = 'translate3d(' + ((T[k].x - left) * S).toFixed(2) + 'px,' + ((T[k].y - top) * S).toFixed(2) + 'px,0) scale(' + (T[k].s * S).toFixed(5) + ')';
+      }
+    }
+    // the drone: it hovers and banks into sideways moves (one transform, every frame)
+    function hover(time, dt, c, S) {
+      var sec = Math.max(dt, 8) / 1000, amp = small ? 0.6 : 1, vx = 0;
+      if (last) vx = (c.x - last.x) * S / sec;
+      last = c;
+      roll += (clamp(-vx * 0.0016, -2.2, 2.2) - roll) * 0.08;
+      var hx = (3.2 * Math.sin(time * 0.83) + 1.5 * Math.sin(time * 2.1 + 1.3)) * amp;
+      var hy = (2.6 * Math.sin(time * 1.07 + 0.4) + 1.1 * Math.sin(time * 2.7)) * amp;
+      var hr = 0.22 * Math.sin(time * 0.61) * amp + roll;
+      world.style.transform = 'translate3d(' + hx.toFixed(2) + 'px,' + hy.toFixed(2) + 'px,0) rotate(' + hr.toFixed(3) + 'deg)';
+    }
     gsap.ticker.add(render);
-    var onResize = function () { measure(); last = null; lastP = -1; };
+    var onResize = function () { measure(); last = null; lastP = -1; lastCam = ''; };
     window.addEventListener('resize', onResize, { passive: true });
 
     // the spacer, not the moving section, is where "#top" starts the flight
@@ -1203,6 +1219,8 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
     var sec = $('#standul'), grid = sec && $('.dg-ggrid', sec);
     if (!grid) return null;
     sec.classList.add('is-track');
+    var eager = function () { $$('img', grid).forEach(function (im) { im.loading = 'eager'; }); };
+    if (document.readyState === 'complete') eager(); else window.addEventListener('load', eager, { once: true });
     var dist = function () { return Math.max(0, grid.scrollWidth - grid.clientWidth); };
     var slide = gsap.to(grid, {
       x: function () { return -dist(); },
@@ -1226,7 +1244,7 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
   /* ---------- motion: Lenis smooth scroll + GSAP scroll reveals ---------- */
   var motion = { lenis: null, ready: false };
   function showAll() { root.classList.remove('anim'); }
-  var motionGuard = setTimeout(function () { if (!motion.ready) { motion.ready = true; showAll(); } }, 3500);
+  var motionGuard = setTimeout(function () { if (!motion.ready) { motion.ready = true; showAll(); } }, 2500);
   function initMotion() {
     if (motion.ready) return;
     motion.ready = true;
@@ -1249,7 +1267,7 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
       var undoFly = buildFly(gsap, ST);
       var undoTrack = ctx.conditions.wide ? buildTrack(gsap) : null;
       // starting states are set here, then the CSS placeholder class goes away in the same frame
-      gsap.set(q('.fu, .dg-grow, .dg-bw, .dg-gi'), { opacity: 0, y: 26 });
+      gsap.set(q('.fu, .dg-grow, .dg-bw, .dg-gi'), { opacity: 0, y: 18 });
       gsap.set(q('.hi, .lr'), { yPercent: 110 });
       gsap.set(q('.ci'), { clipPath: 'inset(100% 0% 0% 0%)' });
       showAll();
@@ -1261,17 +1279,17 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
       q('.sec').forEach(function (sec) {
         var lines = q('.hi, .lr', sec), items = q('.fu', sec), frames = q('.ci', sec);
         if (!lines.length && !items.length && !frames.length) return;
-        var tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 86%', once: true } });
-        if (lines.length) tl.to(lines, { yPercent: 0, duration: 1.2, ease: ease, stagger: 0.06, clearProps: 'transform' }, 0);
-        if (frames.length) tl.to(frames, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'power3.inOut', stagger: 0.18, clearProps: 'clipPath' }, 0.05);
-        if (items.length) tl.to(items, { opacity: 1, y: 0, duration: 1, ease: ease, stagger: 0.07, clearProps: 'opacity,transform' }, lines.length ? 0.2 : 0);
+        var tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 94%', once: true } });
+        if (lines.length) tl.to(lines, { yPercent: 0, duration: 0.9, ease: ease, stagger: 0.05, clearProps: 'transform' }, 0);
+        if (frames.length) tl.to(frames, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'power3.inOut', stagger: 0.12, clearProps: 'clipPath' }, 0);
+        if (items.length) tl.to(items, { opacity: 1, y: 0, duration: 0.8, ease: ease, stagger: 0.05, clearProps: 'opacity,transform' }, lines.length ? 0.12 : 0);
       });
 
       // lists and grids arrive in small batches as they scroll in
       ST.batch(q('.dg-grow, .dg-bw, .dg-gi'), {
-        start: 'top 90%',
+        start: 'top 97%',
         once: true,
-        onEnter: function (batch) { gsap.to(batch, { opacity: 1, y: 0, duration: 1, ease: ease, stagger: 0.08, overwrite: true, clearProps: 'opacity,transform' }); }
+        onEnter: function (batch) { gsap.to(batch, { opacity: 1, y: 0, duration: 0.75, ease: ease, stagger: 0.05, overwrite: true, clearProps: 'opacity,transform' }); }
       });
 
       return function () { showAll(); if (undoFly) undoFly(); if (undoTrack) undoTrack(); };

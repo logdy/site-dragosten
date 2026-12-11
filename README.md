@@ -14,6 +14,12 @@ Cele patru fotografii sunt puse una în interiorul alteia, ca să pară o singur
 - Pe calculator, fotografiile din „Standul Dragosten” trec prin fața ta pe orizontală când derulezi.
 - Cu „reducerea mișcării” activată sau fără GSAP/Lenis, începutul e o poză cu titlul și cei patru pași scriși sub ea, fără animație.
 
+## Viteză
+
+- GSAP, ScrollTrigger și Lenis stau în `js/vendor/` (găzduite pe site, nu de pe alt server).
+- Fotografiile din stand au și o variantă mică `img/…-sm.webp` (640–720 px), aleasă automat de browser pe ecrane mici. Miniaturile categoriilor de pe telefon sunt `img/c-…-xs.webp` (200 px).
+- Dacă adaugi o poză nouă în galerie, fă-i și varianta `-sm` și pune-o în `srcset`, ca la celelalte.
+
 ## Statistici de trafic (Umami)
 
 Site-ul are statistici de vizitare prin [Umami Cloud](https://umami.is): gratuit, **fără cookie-uri** și fără date personale, deci nu e nevoie de banner de consimțământ. Tot codul este în `analytics.js`. Cât timp ID-ul de mai jos e gol, fișierul nu face nimic.
