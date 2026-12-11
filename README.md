@@ -2,6 +2,20 @@
 
 Site-ul **dragosten.ro** (pagină statică, publicată prin GitHub Pages).
 
+## Drumul până la noi (secțiunea `#drum`)
+
+Patru fotografii arată drumul de pe stradă până la stand, ca și cum ai merge pe jos.
+Pe măsură ce derulezi, fiecare poză se apropie încet, cu un ușor legănat de pas.
+Un cerc auriu arată ce trebuie căutat (clădirea, ușa, standul).
+Butoanele „Înapoi” și „Mergi mai departe” sau cercurile 1–4 duc la un pas anume.
+„Sari peste drum” trece direct la secțiunea următoare.
+
+- Pozele sunt `img/drum-1-strada.webp` … `img/drum-4-culoar.webp` (portret, 1080×1920).
+- Textul fiecărui pas stă direct în `index.html`, în `<li class="dg-route-step">`.
+- `data-focus="x y"` (procente) spune spre ce punct din poză se apropie camera.
+- Cercul se mută din `style="--x:…;--y:…;--d:…"` pe `<span class="dg-route-ring">`: poziție și diametru, în procente. Fără `span`, pasul nu are cerc.
+- Cu „reducerea mișcării” activată în telefon sau calculator, sau dacă bibliotecile GSAP/Lenis nu se încarcă, secțiunea apare ca o listă simplă cu cei patru pași, fără animație.
+
 ## Statistici de trafic (Umami)
 
 Site-ul are statistici de vizitare prin [Umami Cloud](https://umami.is): gratuit, **fără cookie-uri** și fără date personale, deci nu e nevoie de banner de consimțământ. Tot codul este în `analytics.js`. Cât timp ID-ul de mai jos e gol, fișierul nu face nimic.
@@ -44,7 +58,8 @@ Umami **nu** arată nume, telefon, email sau adresă IP. Este intenționat: așa
 | `site-marca` | click pe „Site oficial” la o marcă | `marca` |
 | `link-extern` | click pe alt link către exterior | `site` |
 | `calculator-marime` | folosește calculatorul de mărime | o dată pe vizită; mărimile introduse **nu** se trimit |
-| `sectiune-…` | a ajuns până la o secțiune (despre, gama, marci, marimea-ta, standul, contact) | o dată pe vizită; arată cât de departe derulează oamenii |
+| `sari-peste-drum` | apasă „Sari peste drum” în secțiunea Drumul până la noi | |
+| `sectiune-…` | a ajuns până la o secțiune (drum, despre, gama, marci, marimea-ta, standul, contact) | o dată pe vizită; arată cât de departe derulează oamenii |
 
 ### Reclame și coduri QR
 

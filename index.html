@@ -388,6 +388,100 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
 .dg-mbar-in{pointer-events:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px;border-radius:999px;background:rgba(36,6,13,.95);border:1px solid rgba(201,163,106,.32);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 20px 40px -16px rgba(0,0,0,.6)}
 .dg-mbar .dg-btn{height:46px;padding:0 14px}
 
+/* ================= drumul până la noi ================= */
+/* default: the four steps as a plain list (no JS, or reduced motion) */
+.dg-route{position:relative;background:var(--deep)}
+.dg-route-pin{position:relative;box-sizing:border-box;max-width:1312px;margin:0 auto;padding:130px 64px 120px}
+.dg-route-h{margin:0;font-family:var(--f-display);font-weight:500;font-size:clamp(40px,4.6vw,68px);line-height:1.04;letter-spacing:-.015em}
+.dg-route-intro{margin:16px 0 0;max-width:560px;font-size:18px;line-height:1.6;color:var(--ink-2)}
+.dg-route-steps{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.dg-route-fig{position:relative;margin:0;aspect-ratio:9/16;overflow:hidden;isolation:isolate;border-radius:50% 50% 6px 6px/26% 26% 6px 6px;background:var(--velvet)}
+.dg-route-cam{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform}
+.dg-route-cam img{display:block;width:100%;height:100%;object-fit:cover}
+.dg-route-ring{position:absolute;left:var(--x);top:var(--y);width:var(--d);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:3px solid var(--powder);box-shadow:0 0 0 5px rgba(201,163,106,.6),0 0 0 200vmax rgba(18,3,7,var(--dim,.32));pointer-events:none}
+.dg-route-txt{margin-top:20px}
+.dg-route-count{margin:0;font-size:15px;font-weight:600;color:var(--ink-2)}
+.dg-route-title{margin:6px 0 0;font-family:var(--f-display);font-weight:500;font-size:28px;line-height:1.15}
+.dg-route-text{margin:8px 0 0;max-width:30ch;font-size:17px;line-height:1.55;color:var(--ink-2)}
+.dg-route-end{margin-top:52px}
+.dg-route-open{display:flex;align-items:center;gap:10px;margin:0 0 16px;font-size:16px;color:var(--ink-2)}
+.dg-route-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.dg-route-ctas .dg-btn,.dg-route-btns .dg-btn{height:56px;padding:0 26px;font-size:15.5px}
+.dg-route-ctrl[hidden],.dg-route-skip{display:none}
+
+/* live: pinned walk, driven by GSAP ScrollTrigger */
+.dg-route.is-live .dg-route-pin{max-width:none;height:100vh;height:100svh;margin:0;padding:96px max(64px,calc((100vw - 1312px) / 2 + 64px)) 44px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-areas:"head stage" "text stage" "end stage" "ctrl stage";column-gap:64px}
+.dg-route.is-live .dg-route-steps,.dg-route.is-live .dg-route-step{display:contents}
+.dg-route.is-live .dg-route-head{grid-area:head}
+.dg-route.is-live .dg-route-h{font-size:clamp(28px,2.4vw,38px)}
+.dg-route.is-live .dg-route-intro{margin-top:10px;font-size:16px}
+.dg-route.is-live .dg-route-fig{grid-area:stage;justify-self:center;align-self:stretch;height:100%;width:auto;max-width:100%;aspect-ratio:4/5;outline:1px solid var(--gold);outline-offset:10px;box-shadow:0 50px 90px -40px rgba(0,0,0,.8)}
+.dg-route.is-live .dg-route-step:not(:first-child) .dg-route-fig{opacity:0}
+.dg-route.is-live .dg-route-txt{grid-area:text;align-self:center;margin:0;opacity:0;transform:translate3d(0,14px,0);transition:opacity .45s ease,transform .7s var(--ease);pointer-events:none}
+.dg-route.is-live .is-cur .dg-route-txt{opacity:1;transform:none;pointer-events:auto;transition-delay:.08s}
+.dg-route.is-live .dg-route-count{font-size:16px}
+.dg-route.is-live .dg-route-title{font-size:clamp(40px,4.2vw,62px);line-height:1.05;margin-top:10px}
+.dg-route.is-live .dg-route-text{margin-top:14px;max-width:24ch;font-size:clamp(19px,1.6vw,22px);line-height:1.5;color:var(--ink)}
+.dg-route.is-live .dg-route-end{grid-area:end;margin:0 0 26px;opacity:0;visibility:hidden;transform:translate3d(0,12px,0);transition:opacity .45s ease,transform .7s var(--ease),visibility 0s .45s}
+.dg-route.is-live.is-end .dg-route-end{opacity:1;visibility:visible;transform:none;transition-delay:.15s,.15s,0s}
+.dg-route.is-live .dg-route-ctrl{grid-area:ctrl}
+.dg-route-trail{display:flex;align-items:center;gap:6px;max-width:460px;margin:0 0 22px}
+.dg-route-stop{flex:none;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid var(--hair);background:transparent;color:var(--ink);font:600 17px/1 var(--f-body);cursor:pointer;transition:background .4s,color .4s,border-color .4s,transform .5s var(--ease)}
+.dg-route-stop:hover{border-color:var(--gold)}
+.dg-route-stop.is-past{border-color:var(--gold);color:var(--gold)}
+.dg-route-stop.is-cur{background:var(--powder);border-color:var(--powder);color:var(--velvet);transform:scale(1.1)}
+.dg-route-feet{flex:1;display:flex;justify-content:space-evenly;align-items:center;min-width:0}
+.dg-route-foot{width:11px;height:20px;color:rgba(243,225,216,.2);transition:color .35s}
+.dg-route-foot:nth-child(odd){transform:translateY(-5px) rotate(-12deg)}
+.dg-route-foot:nth-child(even){transform:translateY(5px) rotate(12deg)}
+.dg-route-foot.is-on{color:var(--gold)}
+.dg-route-btns{display:flex;flex-wrap:wrap;gap:12px}
+.dg-route-btns .dg-btn:disabled{opacity:.35;cursor:default}
+.dg-route.is-end [data-route-next]{display:none}
+.dg-route.is-live .dg-route-skip{display:inline-flex;align-items:center;position:absolute;top:84px;right:24px;z-index:3;height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--hair);background:rgba(36,6,13,.6);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .3s}
+.dg-route.is-live .dg-route-skip:hover{color:var(--ink);border-color:var(--gold)}
+.dg-root.route-on .dg-mbar{opacity:0;visibility:hidden}
+.dg-mbar{transition:opacity .3s ease,visibility 0s}
+
+@media (max-width:1180px){
+.dg-route-pin{padding:110px 40px 100px}
+.dg-route.is-live .dg-route-pin{padding:90px 40px 36px;column-gap:44px}
+}
+@media (max-width:900px){
+.dg-route-pin{padding:92px 20px 88px}
+.dg-route-steps{grid-template-columns:minmax(0,1fr);gap:44px;margin-top:40px}
+.dg-route-fig{aspect-ratio:4/5;border-radius:50% 50% 6px 6px/32% 32% 6px 6px}
+.dg-route-title{font-size:30px}
+.dg-route-text{font-size:18px}
+.dg-route-ctas .dg-btn{flex:1 1 100%}
+/* live on phones: the photo fills the screen, words sit on a dark band at the bottom */
+.dg-route.is-live .dg-route-pin{display:block;padding:0;overflow:hidden;--txt-b:88px}
+.dg-route.is-live.is-end .dg-route-pin{--txt-b:176px}
+.dg-route.is-live .dg-route-pin::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(20,3,8,.78) 0%,rgba(20,3,8,.5) 14%,rgba(20,3,8,0) 26%,rgba(20,3,8,0) 56%,rgba(20,3,8,.86) 72%,rgba(20,3,8,.96) 100%)}
+.dg-route.is-live .dg-route-head{position:absolute;left:18px;top:74px;right:170px;z-index:2}
+.dg-route.is-live .dg-route-h{font-size:22px}
+.dg-route.is-live .dg-route-intro{display:none}
+.dg-route.is-live .dg-route-fig{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;outline:0;box-shadow:none}
+.dg-route.is-live .dg-route-txt{position:absolute;left:20px;right:20px;bottom:var(--txt-b);z-index:2;transition:opacity .45s ease,transform .7s var(--ease),bottom .5s var(--ease)}
+.dg-route.is-live .dg-route-title{font-size:34px}
+.dg-route.is-live .dg-route-text{max-width:none;font-size:18px}
+.dg-route.is-live .dg-route-end{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;margin:0}
+.dg-route.is-live .dg-route-open{margin-bottom:12px;font-size:15px}
+.dg-route.is-live .dg-route-ctas{gap:8px}
+.dg-route.is-live .dg-route-ctas .dg-btn{height:52px}
+.dg-route.is-live .dg-route-ctrl{position:static}
+.dg-route.is-live .dg-route-trail{position:absolute;left:16px;right:16px;top:116px;z-index:2;max-width:none;margin:0}
+.dg-route.is-live .dg-route-btns{position:absolute;left:16px;right:16px;bottom:18px;z-index:2}
+.dg-route-stop{width:44px;height:44px;font-size:16px}
+.dg-route-btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px}
+.dg-route-btns .dg-btn{height:52px;padding:0 12px}
+.dg-route.is-end .dg-route-btns{display:none}
+.dg-route.is-live .dg-route-skip{top:70px;right:14px}
+}
+@media (prefers-reduced-motion:reduce){
+.dg-route-ring{--dim:.32}
+}
+
 /* ================= responsive ================= */
 @media (min-width:901px){.dg-menu{display:none}}
 @media (max-width:1180px){
@@ -503,6 +597,7 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
 <symbol id="i-bow" viewBox="0 0 120 76"><path d="M55 33 C44 18 26 8 15 14 C6 19 9 34 20 38 C30 42 45 39 55 36"/><path d="M65 33 C76 18 94 8 105 14 C114 19 111 34 100 38 C90 42 75 39 65 36"/><rect x="54" y="28" width="12" height="13" rx="5"/><path d="M56 41 C52 52 46 61 39 68"/><path d="M64 41 C68 52 74 61 81 68"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+<symbol id="i-foot" viewBox="0 0 12 22"><path fill="currentColor" stroke="none" d="M6 .6c3 0 4.6 2.6 4.6 6.1 0 3.2-1.3 5.6-1.9 7.3H3.3C2.7 12.3 1.4 9.9 1.4 6.7 1.4 3.2 3 .6 6 .6z"/><ellipse fill="currentColor" stroke="none" cx="6" cy="18.4" rx="3" ry="3.2"/></symbol>
 <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h3"/></symbol>
 </svg>
 
@@ -517,6 +612,7 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
 <span class="dg-wordmark">Dragosten</span>
 </a>
 <ul class="dg-links">
+<li><a class="dg-link" href="#drum">Cum ajungi</a></li>
 <li><a class="dg-link" href="#gama">Gama</a></li>
 <li><a class="dg-link" href="#marci">Mărci</a></li>
 <li><a class="dg-link" href="#marimi">Mărimea ta</a></li>
@@ -533,6 +629,7 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
 </div>
 </nav>
 <div class="dg-menu" id="dg-menu" data-lenis-prevent hidden>
+<a class="dg-menu-link" href="#drum">Cum ajungi</a>
 <a class="dg-menu-link" href="#gama">Gama</a>
 <a class="dg-menu-link" href="#marci">Mărci</a>
 <a class="dg-menu-link" href="#marimi">Mărimea ta</a>
@@ -605,6 +702,48 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
 <span class="dg-mq-item">Lenjerie bărbați<svg class="dg-mq-bow" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-bow"/></svg></span>
 </div>
 </div>
+</div>
+</section>
+
+<section class="dg-route" id="drum" data-nav="drum" data-route aria-labelledby="dg-h-drum">
+<div class="dg-route-pin">
+<div class="dg-route-head">
+<h2 class="dg-route-h" id="dg-h-drum">Drumul până la noi</h2>
+<p class="dg-route-intro">De pe stradă până la stand, în patru pași. Derulează în jos sau apasă „Mergi mai departe”.</p>
+</div>
+<ol class="dg-route-steps">
+<li class="dg-route-step" data-focus="38 64">
+<figure class="dg-route-fig"><div class="dg-route-cam"><img src="img/drum-1-strada.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Clădirea cu fațada roșie de pe Calea Victoriei 100, cu restaurantul Mititei de Someșeni la parter"><span class="dg-route-ring" style="--x:35%;--y:66%;--d:34%"></span></div></figure>
+<div class="dg-route-txt"><p class="dg-route-count">Pasul 1 din 4</p><h3 class="dg-route-title">Clădirea roșie</h3><p class="dg-route-text">Pe Calea Victoriei 100 cauți clădirea roșie. Jos este restaurantul Mititei de Someșeni.</p></div>
+</li>
+<li class="dg-route-step" data-focus="37 53">
+<figure class="dg-route-fig"><div class="dg-route-cam"><img src="img/drum-2-intrare.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Ușa de sticlă cu ramă roșie, sub acoperișul clădirii"><span class="dg-route-ring" style="--x:37%;--y:53%;--d:40%"></span></div></figure>
+<div class="dg-route-txt"><p class="dg-route-count">Pasul 2 din 4</p><h3 class="dg-route-title">Ușa cu ramă roșie</h3><p class="dg-route-text">Intri pe ușa de sticlă cu ramă roșie, sub acoperiș.</p></div>
+</li>
+<li class="dg-route-step" data-focus="55 50">
+<figure class="dg-route-fig"><div class="dg-route-cam"><img src="img/drum-3-usa.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Culoarul din interiorul complexului, cu vitrine și uși de sticlă"></div></figure>
+<div class="dg-route-txt"><p class="dg-route-count">Pasul 3 din 4</p><h3 class="dg-route-title">Pe culoar</h3><p class="dg-route-text">Mergi drept înainte pe culoar, pe lângă vitrine.</p></div>
+</li>
+<li class="dg-route-step" data-focus="30 54">
+<figure class="dg-route-fig"><div class="dg-route-cam"><img src="img/drum-4-culoar.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Standul Dragosten pe culoar, cu un manechin îmbrăcat în halat și pijama la intrare"><span class="dg-route-ring" style="--x:19%;--y:56%;--d:30%"></span></div></figure>
+<div class="dg-route-txt"><p class="dg-route-count">Pasul 4 din 4</p><h3 class="dg-route-title">Ai ajuns!</h3><p class="dg-route-text">Standul Dragosten e chiar aici. Ne recunoști după halatele și pijamalele de la intrare.</p></div>
+</li>
+</ol>
+<div class="dg-route-end">
+<p class="dg-route-open" data-status><span class="dg-dot"></span><span data-status-long>Luni–vineri 9–17, sâmbătă 9–14</span></p>
+<div class="dg-route-ctas">
+<a class="dg-btn dg-btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Complex%20Credo%2C%20Calea%20Victoriei%20100%2C%20Turda&amp;destination_place_id=ChIJe59CG-xnSUcRxhypBrvcRpA" target="_blank" rel="noopener noreferrer"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Deschide traseul în Maps</a>
+<a class="dg-btn dg-btn-ghost" href="tel:+40786030321"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-phone"/></svg>Sună: 0786 030 321</a>
+</div>
+</div>
+<div class="dg-route-ctrl" hidden>
+<div class="dg-route-trail" data-route-trail></div>
+<div class="dg-route-btns">
+<button class="dg-btn dg-btn-ghost" type="button" data-route-prev>Înapoi</button>
+<button class="dg-btn dg-btn-primary" type="button" data-route-next>Mergi mai departe</button>
+</div>
+</div>
+<a class="dg-route-skip" href="#despre" data-route-skip>Sari peste drum</a>
 </div>
 </section>
 
@@ -840,7 +979,7 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
 <p>Lenjerie aleasă cu drag, în Complex Credo, Turda.</p>
 <a class="dg-totop" href="#top"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i>Înapoi sus</a>
 </div>
-<div class="fu"><h2>Pagina</h2><ul><li><a href="#gama">Gama</a></li><li><a href="#marci">Mărci</a></li><li><a href="#marimi">Mărimea ta</a></li><li><a href="#standul">Standul</a></li><li><a href="#contact">Contact</a></li></ul></div>
+<div class="fu"><h2>Pagina</h2><ul><li><a href="#drum">Cum ajungi</a></li><li><a href="#gama">Gama</a></li><li><a href="#marci">Mărci</a></li><li><a href="#marimi">Mărimea ta</a></li><li><a href="#standul">Standul</a></li><li><a href="#contact">Contact</a></li></ul></div>
 <div class="fu"><h2>Contact</h2><ul><li><a href="tel:+40786030321">0786 030 321</a></li><li><a href="#contact" data-u="turcu329" data-h="gmail.com">turcu329 [at] gmail.com</a></li><li>Complex Credo, Calea Victoriei 100, Turda</li></ul></div>
 <div class="fu"><h2>Program</h2><ul><li>Luni – vineri: 9:00–17:00</li><li>Sâmbătă: 9:00–14:00</li><li>Duminică: închis</li></ul></div>
 </div>
@@ -935,6 +1074,154 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
   setInterval(paintStatus, 60000);
 
 
+
+  /* ---------- drumul până la noi: frame each photo on its landmark ---------- */
+  var route = $('[data-route]');
+  var rSteps = route ? $$('.dg-route-step', route) : [];
+  var routeGo = null;
+  function layoutCams() {
+    rSteps.forEach(function (li) {
+      var fig = $('.dg-route-fig', li), cam = $('.dg-route-cam', li);
+      var W = fig.clientWidth, H = fig.clientHeight;
+      if (!W || !H) return;
+      var a = 9 / 16, cw, ch;
+      if (W / H > a) { cw = W; ch = W / a; } else { ch = H; cw = H * a; }
+      var f = (li.getAttribute('data-focus') || '50 50').split(' ').map(Number);
+      cam.style.width = cw.toFixed(1) + 'px';
+      cam.style.height = ch.toFixed(1) + 'px';
+      cam.style.left = clamp(W / 2 - f[0] / 100 * cw, W - cw, 0).toFixed(1) + 'px';
+      cam.style.top = clamp(H / 2 - f[1] / 100 * ch, H - ch, 0).toFixed(1) + 'px';
+      cam.style.transformOrigin = f[0] + '% ' + f[1] + '%';
+    });
+  }
+  if (route) {
+    layoutCams();
+    var camT = 0;
+    window.addEventListener('resize', function () { cancelAnimationFrame(camT); camT = requestAnimationFrame(layoutCams); }, { passive: true });
+    $('[data-route-prev]', route).addEventListener('click', function () { if (routeGo) routeGo(-1, true); });
+    $('[data-route-next]', route).addEventListener('click', function () { if (routeGo) routeGo(1, true); });
+  }
+
+  /* ---------- drumul până la noi: the walk (pinned, scrubbed by scroll) ---------- */
+  function buildRoute(gsap, ST) {
+    if (!route || !rSteps.length) return null;
+    var N = rSteps.length, FEET = 4, curI = -1;
+    var ctrl = $('.dg-route-ctrl', route), trail = $('[data-route-trail]', route), prevB = $('[data-route-prev]', route);
+    var figs = rSteps.map(function (li) { return $('.dg-route-fig', li); });
+    var cams = rSteps.map(function (li) { return $('.dg-route-cam', li); });
+    var rings = rSteps.map(function (li) { return $('.dg-route-ring', li); });
+    route.classList.add('is-live');
+    ctrl.hidden = false;
+    $$('img', route).forEach(function (im) { im.loading = 'eager'; });
+
+    // trail: a numbered stop per step, footprints in between
+    trail.innerHTML = '';
+    var stops = [], feet = [];
+    rSteps.forEach(function (li, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dg-route-stop';
+      b.textContent = String(i + 1);
+      b.setAttribute('aria-label', 'Pasul ' + (i + 1) + ': ' + $('.dg-route-title', li).textContent);
+      b.addEventListener('click', function () { if (routeGo) routeGo(i, false); });
+      trail.appendChild(b);
+      stops.push(b);
+      if (i < N - 1) {
+        var g = document.createElement('span');
+        g.className = 'dg-route-feet';
+        g.setAttribute('aria-hidden', 'true');
+        for (var k = 0; k < FEET; k++) g.insertAdjacentHTML('beforeend', '<svg class="dg-route-foot" viewBox="0 0 12 22"><use href="#i-foot"/></svg>');
+        trail.appendChild(g);
+        feet.push($$('.dg-route-foot', g));
+      }
+    });
+    layoutCams();
+
+    function paint(t) {
+      var idx = Math.max(0, Math.min(N - 1, Math.floor(t + 0.1)));
+      if (idx !== curI) {
+        curI = idx;
+        rSteps.forEach(function (li, j) {
+          li.classList.toggle('is-cur', j === idx);
+          if (j === idx) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+        });
+        route.classList.toggle('is-end', idx === N - 1);
+        prevB.disabled = idx === 0;
+        stops.forEach(function (b, j) { b.classList.toggle('is-cur', j === idx); b.classList.toggle('is-past', j < idx); });
+      }
+      feet.forEach(function (g, k) {
+        g.forEach(function (f, j) { f.classList.toggle('is-on', t >= k + (j + 1) / (FEET + 1) * 0.95); });
+      });
+      // walking gait: the view rises and dips twice per stride and sways once; it only moves while you scroll
+      var ph = t * 7 * Math.PI * 2, small = window.innerWidth < 901;
+      gsap.set(cams, { x: Math.sin(ph) * (small ? 2.5 : 3.5), y: Math.cos(ph * 2) * (small ? 3 : 4.5), rotation: Math.sin(ph) * 0.35 });
+    }
+
+    gsap.set(figs.slice(1), { opacity: 0 });
+    gsap.set(cams, { scale: 1.05 });
+    gsap.set(rings.filter(Boolean), { opacity: 0, scale: 1.5, '--dim': 0 });
+
+    var tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      onUpdate: function () { paint(tl.time()); },
+      scrollTrigger: {
+        trigger: route,
+        start: 'top top',
+        end: function () { return '+=' + Math.round(window.innerHeight * N * 1.15); },
+        pin: true,
+        scrub: 0.5,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onToggle: function (self) { root.classList.toggle('route-on', self.isActive); }
+      }
+    });
+    rSteps.forEach(function (li, i) {
+      var last = i === N - 1, ring = rings[i];
+      // walk towards the landmark
+      tl.to(cams[i], { scale: last ? 1.24 : 1.36, duration: last ? 0.7 : 0.82 }, i);
+      if (ring) {
+        tl.to(ring, { opacity: 1, scale: 1, '--dim': 0.42, duration: 0.2, ease: 'power2.out' }, i + 0.08);
+        if (!last) tl.to(ring, { opacity: 0, '--dim': 0, duration: 0.14 }, i + 0.62);
+      }
+      // step through into the next place
+      if (!last) {
+        tl.to(cams[i], { scale: 1.8, duration: 0.18, ease: 'power1.in' }, i + 0.82)
+          .to(figs[i], { opacity: 0, duration: 0.16 }, i + 0.84)
+          .fromTo(figs[i + 1], { opacity: 0 }, { opacity: 1, duration: 0.16 }, i + 0.82);
+      }
+    });
+    tl.to({}, { duration: 0.3 }, N - 0.3);
+    paint(0);
+
+    // while pinned, the section itself slides inside its spacer; "#drum" must
+    // always mean the start of the walk, so the anchor id moves to the spacer
+    var spacer = route.parentNode;
+    var movedId = spacer && spacer.classList && spacer.classList.contains('pin-spacer');
+    if (movedId) { route.removeAttribute('id'); spacer.id = 'drum'; }
+
+    // buttons and stops move one place at a time, at a walking pace
+    routeGo = function (n, relative) {
+      var st = tl.scrollTrigger;
+      if (!st) return;
+      var i = Math.max(0, Math.min(N - 1, relative ? curI + n : n));
+      var t = i === N - 1 ? N : i + 0.5;
+      var y = st.start + (st.end - st.start) * (t / N);
+      if (motion.lenis) motion.lenis.scrollTo(y, { duration: 1.4 + Math.abs(i - curI) * 0.5 });
+      else window.scrollTo({ top: y, behavior: 'smooth' });
+    };
+
+    return function () {
+      routeGo = null;
+      if (movedId) { spacer.removeAttribute('id'); route.id = 'drum'; }
+      route.classList.remove('is-live', 'is-end');
+      root.classList.remove('route-on');
+      ctrl.hidden = true;
+      trail.innerHTML = '';
+      rSteps.forEach(function (li) { li.classList.remove('is-cur'); li.removeAttribute('aria-current'); });
+      layoutCams();
+    };
+  }
+
   /* ---------- motion: Lenis smooth scroll + GSAP scroll reveals ---------- */
   var motion = { lenis: null, ready: false };
   function showAll() { root.classList.remove('anim'); }
@@ -956,6 +1243,8 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
 
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', function () {
       var ease = 'expo.out', q = function (sel, r) { return $$(sel, r); };
+      // the pinned walk is created first, so the reveals further down measure the page with its pin space
+      var undoRoute = buildRoute(gsap, ST);
       // starting states are set here, then the CSS placeholder class goes away in the same frame
       gsap.set(q('.dg-hero .lv'), { opacity: 0, y: 16 });
       gsap.set(q('.fu, .dg-grow, .dg-bw, .dg-gi'), { opacity: 0, y: 26 });
@@ -987,7 +1276,7 @@ position:relative;min-height:100%;background:var(--ground);color:var(--ink);font
         onEnter: function (batch) { gsap.to(batch, { opacity: 1, y: 0, duration: 1, ease: ease, stagger: 0.08, overwrite: true, clearProps: 'opacity,transform' }); }
       });
 
-      return function () { showAll(); };
+      return function () { showAll(); if (undoRoute) undoRoute(); };
     });
 
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
