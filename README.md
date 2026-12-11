@@ -2,32 +2,6 @@
 
 Site-ul **dragosten.ro** (pagină statică, publicată prin GitHub Pages).
 
-## Drumul până la noi (animația de la începutul paginii)
-
-Primul ecran arată drumul de la stradă până la stand, în 4 poze care se schimbă pe măsură ce derulezi. Animația folosește GSAP + ScrollTrigger și Lenis, încărcate de pe jsDelivr. Dacă vizitatorul a cerut în sistem mai puțină animație sau scripturile nu se încarcă, cele 4 poze apar una sub alta.
-
-### Unde schimbi pozele și textele
-
-Totul e într-un singur loc, în `index.html`, la începutul scriptului de la final: lista `ROUTE_STEPS`. Fiecare pas are:
-
-| Câmp | Ce este |
-|---|---|
-| `imageMobile` | poza pentru telefon (verticală, 9:16) |
-| `imageDesktop` | poza pentru calculator (de la 900px lățime în sus) |
-| `alt` | descrierea pozei, pentru cititoarele de ecran |
-| `title`, `text` | ce scrie lângă poză |
-
-Poți adăuga sau scoate pași. Animația, contorul (1 / 4) și bara de progres se adaptează singure.
-
-### Trecerea la poze 16:9 pe calculator
-
-1. Pune pozele late în `img/` și scrie-le căile în `imageDesktop` (pozele de telefon rămân în `imageMobile`).
-2. În `index.html`, pe `<section class="route" ...>`, schimbă `data-route-format="portrait"` în `data-route-format="landscape"`.
-
-Pe calculator, poza ocupă atunci tot ecranul, iar textul stă peste ea, în stânga. Logica animației rămâne aceeași.
-
-Pozele actuale (`img/drum-*.webp`) au 1080×1920. Pentru 16:9 recomand 1920×1080, salvate ca WebP.
-
 ## Statistici de trafic (Umami)
 
 Site-ul are statistici de vizitare prin [Umami Cloud](https://umami.is): gratuit, **fără cookie-uri** și fără date personale, deci nu e nevoie de banner de consimțământ. Tot codul este în `analytics.js`. Cât timp ID-ul de mai jos e gol, fișierul nu face nimic.

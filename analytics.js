@@ -83,7 +83,6 @@
       if (el.matches('a[href*="writereview"]')) return send('recenzie-google');
       if (el.matches('.dg-bc-link')) return send('site-marca', { marca: text(el.closest('.dg-bc-body').querySelector('.dg-bc-name')) });
       if (el.matches('[data-copy]')) return send('copiaza-adresa');
-      if (el.matches('[data-route-skip]')) return send('sari-peste-traseu');
       if (el.matches('.dg-gbtn')) return send('categorie', { nume: text(el.querySelector('.dg-gname')) });
       if (el.matches('[data-gal]')) return send('foto-stand', { foto: text(el.querySelector('.dg-gcap')) });
       if (el.matches('a[href^="http"]') && el.hostname !== location.hostname) return send('link-extern', { site: el.hostname });
